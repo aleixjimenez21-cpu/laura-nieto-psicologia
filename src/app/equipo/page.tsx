@@ -99,7 +99,7 @@ export default function Page() {
               as="h2"
               id="laura-title"
               lines={laura.quote}
-              className="mt-6 font-serif text-[clamp(1.875rem,1.1rem+2.4vw,3.25rem)] leading-[1.08] tracking-[-0.02em] font-[330]"
+              className="font-serif text-[clamp(1.875rem,1.1rem+2.4vw,3.25rem)] leading-[1.08] tracking-[-0.02em] font-[330]"
             />
             <div className="mt-9">
               <Paragraphs items={laura.body} />

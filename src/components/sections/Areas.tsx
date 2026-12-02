@@ -49,7 +49,7 @@ export function Areas() {
           <LineReveal
             id={`${uid}-title`}
             lines={ui.areasTitle}
-            className="mt-6 font-serif text-title font-[340]"
+            className="font-serif text-title font-[340]"
           />
         </div>
 

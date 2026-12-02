@@ -77,14 +77,21 @@ export function Selector() {
   const focus = hovered ?? active;
 
   return (
-    <section id="que-te-trae" aria-labelledby={`${uid}-title`} className="pb-28 md:pb-40">
+    // El aire de arriba es intencionado y bastante: este bloque entra
+    // justo después del corte a oscuro de la pausa, y sin ese silencio
+    // la marca de capítulo queda pegada al borde y pierde su función.
+    <section
+      id="que-te-trae"
+      aria-labelledby={`${uid}-title`}
+      className="pb-28 pt-24 md:pb-40 md:pt-36 lg:pt-44"
+    >
       <Container grid>
         <div className="col-span-full lg:col-span-6">
           <SectionLabel index="01">{ui.selectorLabel}</SectionLabel>
           <LineReveal
             id={`${uid}-title`}
             lines={ui.selectorTitle}
-            className="mt-6 font-serif text-title font-[340]"
+            className="font-serif text-title font-[340]"
           />
           <Reveal as="p" delay={0.2} className="mt-6 max-w-[38ch] text-lead text-ink-soft">
             {ui.selectorLead}
@@ -96,7 +103,7 @@ export function Selector() {
           className="col-span-full mt-14 border-t border-line lg:col-span-7 lg:mt-20"
           onMouseLeave={() => setHovered(null)}
         >
-          {selectorOptions.map((option) => {
+          {selectorOptions.map((option, i) => {
             const isActive = active === option.id;
             const dimmed = focus !== null && focus !== option.id;
             const regionId = `${uid}-${option.id}`;
@@ -115,7 +122,26 @@ export function Selector() {
                     dimmed ? "opacity-40" : "opacity-100",
                   )}
                 >
-                  <span className="flex items-baseline">
+                  <span className="flex items-baseline gap-5 md:gap-7">
+                    {/* Numeración editorial: convierte la lista en un
+                        sumario y la ata visualmente a la marca de
+                        capítulo. El subrayado del número se dibuja al
+                        enfocar, como el trazo del capítulo. */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "relative hidden shrink-0 pb-1 font-sans text-micro tabular transition-colors duration-700 ease-[var(--ease-calm)] sm:block",
+                        isActive || hovered === option.id ? "text-sage-deep" : "text-muted",
+                      )}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                      <span
+                        className={cn(
+                          "absolute inset-x-0 bottom-0 h-px origin-left bg-sage-deep transition-transform duration-700 ease-[var(--ease-calm)]",
+                          isActive || hovered === option.id ? "scale-x-100" : "scale-x-0",
+                        )}
+                      />
+                    </span>
                     <span
                       className={cn(
                         "font-serif text-[clamp(1.375rem,1rem+1.5vw,2.375rem)] leading-[1.15] tracking-[-0.012em] transition-transform duration-700 ease-[var(--ease-calm)] lg:group-hover:translate-x-2",

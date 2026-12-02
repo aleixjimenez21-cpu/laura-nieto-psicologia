@@ -22,7 +22,7 @@ export function Laura() {
       <Container grid className="gap-y-0">
         <div className="col-span-full lg:col-span-6 lg:col-start-7 lg:row-start-1">
           <SectionLabel index="05">{laura.label}</SectionLabel>
-          <blockquote className="mt-8">
+          <blockquote>
             <LineReveal
               as="p"
               lines={laura.quote}

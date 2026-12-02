@@ -64,7 +64,7 @@ export function Manifesto() {
             <LineReveal
               id="manifesto-title"
               lines={ui.manifestoTitle}
-              className="mt-7 font-serif text-heading font-[330]"
+              className="font-serif text-heading font-[330]"
             />
             <Reveal as="p" delay={0.25} className="mt-7 max-w-[38ch] text-body text-night-muted">
               {ui.manifestoLead}

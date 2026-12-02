@@ -41,7 +41,7 @@ function StickySteps() {
           <div className="col-span-6 flex flex-col justify-between">
             <div>
               <SectionLabel index="05">{ui.stepsLabel}</SectionLabel>
-              <LineReveal id="steps-title" lines={TITLE} className="mt-7 font-serif text-heading lg:text-[clamp(2.25rem,1rem+2.4vw,3.5rem)]" />
+              <LineReveal id="steps-title" lines={TITLE} className="font-serif text-heading lg:text-[clamp(2.25rem,1rem+2.4vw,3.5rem)]" />
             </div>
 
             <div aria-hidden="true" className="flex items-end gap-4">
@@ -123,7 +123,7 @@ function TimelineSteps() {
     <div className="py-24 md:py-32 lg:hidden">
       <Container>
         <SectionLabel index="05">{ui.stepsLabel}</SectionLabel>
-        <LineReveal id="steps-title-m" lines={TITLE} className="mt-6 max-w-[16ch] font-serif text-title font-[340] md:max-w-none" />
+        <LineReveal id="steps-title-m" lines={TITLE} className="max-w-[16ch] font-serif text-title font-[340] md:max-w-none" />
         <ol className="relative mt-14 md:ml-[12.5%] md:max-w-xl">
           <span aria-hidden="true" className="absolute bottom-2 left-[1.05rem] top-2 w-px bg-line" />
           {steps.map((s, i) => (

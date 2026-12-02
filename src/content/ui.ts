@@ -15,6 +15,15 @@ import { pick } from "./locale";
 export const ui = {
   /* --- Accesibilidad y navegación global ------------------------- */
   skipToContent: pick("Saltar al contenido", "Vés al contingut"),
+  chapterIndex: pick("Índice de la página", "Índex de la pàgina"),
+  chapters: {
+    apertura: pick("Apertura", "Obertura"),
+    pausa: pick("Una pausa", "Una pausa"),
+    reconocerse: pick("Reconocerse", "Reconèixer-se"),
+    manifiesto: pick("Nuestra mirada", "La nostra mirada"),
+    elCentro: pick("El centro", "El centre"),
+    primerPaso: pick("El primer paso", "El primer pas"),
+  },
   breadcrumbLabel: pick("Ruta de navegación", "Ruta de navegació"),
   home: pick("Inicio", "Inici"),
   menu: pick("Menú", "Menú"),

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { faqHome } from "@/content/faq";
 import { routes } from "@/content/navigation";
+import { homeChapters } from "@/content/chapters";
 import { Areas } from "@/components/sections/Areas";
 import { Closing } from "@/components/sections/Closing";
 import { Faq } from "@/components/sections/Faq";
@@ -12,6 +13,8 @@ import { Pause } from "@/components/sections/Pause";
 import { Resources } from "@/components/sections/Resources";
 import { Selector } from "@/components/sections/Selector";
 import { Steps } from "@/components/sections/Steps";
+import { Chapter } from "@/components/layout/Chapter";
+import { ChapterRail } from "@/components/layout/ChapterRail";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   absUrl,
@@ -43,6 +46,11 @@ export const metadata: Metadata = {
  *
  * El orden importa: cada corte a oscuro funciona como respiración
  * antes de volver a pedir atención.
+ *
+ * Cada acto va envuelto en <Chapter>, y el índice lateral
+ * (ChapterRail) recibe la misma lista: `src/content/chapters.ts`. Para
+ * añadir o reordenar un acto se toca esa lista y el envoltorio de aquí;
+ * el índice se actualiza solo.
  * ------------------------------------------------------------------
  */
 export default function HomePage() {
@@ -61,17 +69,36 @@ export default function HomePage() {
         )}
       />
 
-      <Hero />
-      <Pause />
-      <Selector />
-      <Areas />
-      <Manifesto />
-      <Laura />
-      <Steps />
-      <Modalities />
-      <Resources />
-      <Faq />
-      <Closing />
+      <ChapterRail chapters={homeChapters} />
+
+      <Chapter id="acto-apertura">
+        <Hero />
+      </Chapter>
+
+      <Chapter id="acto-pausa">
+        <Pause />
+      </Chapter>
+
+      <Chapter id="acto-reconocerse">
+        <Selector />
+        <Areas />
+      </Chapter>
+
+      <Chapter id="acto-manifiesto">
+        <Manifesto />
+      </Chapter>
+
+      <Chapter id="acto-centro">
+        <Laura />
+        <Steps />
+        <Modalities />
+        <Resources />
+        <Faq />
+      </Chapter>
+
+      <Chapter id="acto-cierre">
+        <Closing />
+      </Chapter>
     </>
   );
 }

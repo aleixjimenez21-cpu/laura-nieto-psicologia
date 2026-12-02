@@ -27,7 +27,7 @@ export function Resources() {
           <LineReveal
             id="resources-title"
             lines={ui.resourcesTitle}
-            className="mt-6 font-serif text-title font-[340]"
+            className="font-serif text-title font-[340]"
           />
         </div>
         <Reveal className="col-span-full mt-8 md:col-span-2 md:col-start-7 md:mt-0 md:self-end md:justify-self-end lg:col-span-3 lg:col-start-10">

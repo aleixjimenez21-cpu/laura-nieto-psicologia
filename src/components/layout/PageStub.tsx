@@ -15,7 +15,7 @@ export function PageStub({ label, title, intro }: { label: string; title: string
       <Container grid>
         <div className="col-span-full md:col-span-6 lg:col-span-8 lg:col-start-2">
           <SectionLabel>{label}</SectionLabel>
-          <h1 className="mt-6 font-serif text-title font-[340]">{title}</h1>
+          <h1 className="font-serif text-title font-[340]">{title}</h1>
           {intro && <p className="mt-6 max-w-[48ch] text-lead text-ink-soft">{intro}</p>}
           <p className="mt-6 font-sans text-micro text-muted">{ui.inPreparation}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">

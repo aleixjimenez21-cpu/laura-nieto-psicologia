@@ -74,7 +74,7 @@ export function Modalities() {
           <LineReveal
             id={`${uid}-title`}
             lines={ui.modalitiesTitle}
-            className="mt-6 font-serif text-title font-[340]"
+            className="font-serif text-title font-[340]"
           />
         </div>
 
