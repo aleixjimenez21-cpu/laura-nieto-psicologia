@@ -1,0 +1,66 @@
+/**
+ * Datos del centro.
+ * ------------------------------------------------------------------
+ * TODO(DATOS REALES): todo valor `null` es un dato pendiente. Mientras
+ * sea null, la web muestra el placeholder entre corchetes marcado con
+ * el atributo `data-pending`. Al rellenarlo aquí se actualiza a la vez
+ * en header, footer, FAQ, contacto, CTAs y datos estructurados.
+ * ------------------------------------------------------------------
+ */
+import { pick } from "./locale";
+
+export const site = {
+  /** Nombre comercial del centro. */
+  brand: "JN Alcover",
+  brandDescriptor: pick("Psicología", "Psicologia"),
+  /** Logotipo. Para sustituirlo, deja el archivo en /public y cambia la ruta. */
+  logo: { src: "/images/logo-jn-alcover.png", width: 320, height: 265 },
+  professional: {
+    name: "Laura Nieto Presa",
+    role: pick("Psicóloga General Sanitaria", "Psicòloga General Sanitària"),
+    /** TODO: número de colegiada. */
+    collegiateNumber: null as string | null,
+  },
+  /** TODO: dominio definitivo (o variable NEXT_PUBLIC_SITE_URL). */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lauranieto.example",
+  contact: {
+    /** TODO: teléfono visible, p. ej. "600 000 000". */
+    phone: null as string | null,
+    /** TODO: WhatsApp internacional sin "+", p. ej. "34600000000". */
+    whatsapp: null as string | null,
+    /** TODO: email de contacto. */
+    email: null as string | null,
+    /** Dirección de la consulta presencial. */
+    address: "Carrer Doctor Pere Güell, 3" as string | null,
+    /** TODO(REVISAR): confirmar el código postal con el centro. */
+    postalCode: "43460" as string | null,
+    city: "Alcover",
+    region: "Tarragona",
+    /** Ciudad o zona, para textos cortos y SEO local. */
+    locationShort: "Alcover, Tarragona" as string | null,
+    /** TODO: horario de atención. */
+    schedule: null as string | null,
+    /** TODO: enlace a Google Maps de la consulta. */
+    mapsUrl: null as string | null,
+  },
+  session: {
+    /** Dato confirmado por el centro. */
+    durationMinutes: 50,
+  },
+} as const;
+
+export const placeholders = {
+  phone: pick("[TELÉFONO]", "[TELÈFON]"),
+  whatsapp: "[WHATSAPP]",
+  email: "[EMAIL]",
+  address: pick("[DIRECCIÓN]", "[ADREÇA]"),
+  location: pick("[UBICACIÓN PENDIENTE]", "[UBICACIÓ PENDENT]"),
+  collegiate: pick("[PENDIENTE]", "[PENDENT]"),
+  schedule: pick("[HORARIO]", "[HORARI]"),
+  date: pick("[FECHA]", "[DATA]"),
+} as const;
+
+/** Enlaces de contacto solo si el dato real existe. */
+export const telHref = site.contact.phone ? "tel:" + site.contact.phone.replace(/\s/g, "") : null;
+export const waHref = site.contact.whatsapp ? "https://wa.me/" + site.contact.whatsapp : null;
+export const mailHref = site.contact.email ? "mailto:" + site.contact.email : null;

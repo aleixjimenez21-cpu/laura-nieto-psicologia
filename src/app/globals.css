@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design system · Laura Nieto Psicología
+   Dirección artística: "ACTOS" — la web se recorre como una película
+   dividida en actos, alternando papel cálido y oscuro cinematográfico.
+
+   Todo el sitio consume estos tokens. No introducir colores, tamaños ni
+   curvas de animación sueltos en los componentes.
+   ========================================================================== */
+
+@theme {
+  /* --- Color: acto en luz ------------------------------------------------ */
+  --color-paper: #f2efe9;      /* blanco roto cálido: fondo base            */
+  --color-shell: #e8e4dc;      /* piedra muy claro: superficies secundarias */
+  --color-sand: #d9d3c7;       /* piedra: rellenos, placeholders            */
+  --color-line: #cfc9bc;       /* divisores finos                           */
+  --color-muted: #635e56;      /* gris cálido de apoyo (AA sobre paper)     */
+  --color-ink-soft: #3a3833;   /* texto secundario de alto contraste        */
+  --color-ink: #1c1b18;        /* texto principal, nunca negro puro         */
+
+  /* --- Color: acto en oscuro --------------------------------------------- */
+  --color-night: #14130f;      /* fondo del acto oscuro, cálido             */
+  --color-night-soft: #1e1c17; /* superficies dentro del oscuro             */
+  --color-night-paper: #ede9e1;/* texto principal sobre oscuro              */
+  --color-night-muted: #a39d8f;/* texto de apoyo sobre oscuro (AA)          */
+  --color-night-line: #34312a; /* divisores sobre oscuro                    */
+
+  /* --- Acento: salvia, único color del sistema --------------------------- */
+  --color-sage: #8e9a88;       /* decorativo: trazos, puntos                */
+  --color-sage-deep: #4e5c49;  /* texto y focus sobre luz (AA)              */
+  --color-sage-mist: #dfe3d9;  /* fondos muy puntuales                      */
+  --color-sage-light: #b9c4b2; /* acento sobre oscuro                       */
+
+  /* --- Tipografía -------------------------------------------------------- */
+  --font-serif: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala editorial. El eje óptico de Newsreader se activa con
+     font-optical-sizing, por eso los tamaños grandes afinan el trazo. */
+  --text-cinema: clamp(3.25rem, 0.3rem + 11.6vw, 12rem);
+  --text-cinema--line-height: 0.9;
+  --text-cinema--letter-spacing: -0.035em;
+
+  --text-display: clamp(2.75rem, 0.9rem + 7.4vw, 8rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-title: clamp(2.125rem, 1.15rem + 3.7vw, 4.75rem);
+  --text-title--line-height: 1.03;
+  --text-title--letter-spacing: -0.022em;
+
+  --text-heading: clamp(1.625rem, 1.2rem + 1.7vw, 2.875rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.014em;
+
+  --text-subhead: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-subhead--line-height: 1.22;
+  --text-subhead--letter-spacing: -0.01em;
+
+  --text-lead: clamp(1.1875rem, 1.06rem + 0.45vw, 1.5rem);
+  --text-lead--line-height: 1.42;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.01em;
+
+  /* --- Movimiento -------------------------------------------------------- */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-breath: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-curtain: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+    background: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 { font-weight: inherit; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-sage-mist); color: var(--color-ink); }
+  .on-night ::selection { background: var(--color-sage-deep); color: var(--color-night-paper); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-deep);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  .on-night :focus-visible { outline-color: var(--color-sage-light); }
+
+  /* Newsreader es variable en peso y tamaño óptico. */
+  .font-serif { font-optical-sizing: auto; }
+}
+
+@layer components {
+  /* ---- Enlaces --------------------------------------------------------- */
+
+  /* Subrayado editorial: línea tenue en reposo, trazo de tinta al pasar. */
+  .link-rule {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(var(--color-line), var(--color-line));
+    background-size: 0% 1px, 100% 1px;
+    background-position: 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.2em;
+    transition: background-size 0.7s var(--ease-calm);
+  }
+  .on-night .link-rule {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(var(--color-night-line), var(--color-night-line));
+  }
+  .link-rule:hover,
+  .link-rule:focus-visible,
+  .group:hover .link-rule,
+  .group:focus-visible .link-rule {
+    background-size: 100% 1px, 100% 1px;
+  }
+
+  /* Subrayado que solo aparece al interactuar (navegación). */
+  .link-quiet {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.15em;
+    transition: background-size 0.6s var(--ease-calm);
+  }
+  .link-quiet:hover,
+  .link-quiet:focus-visible,
+  .group:hover .link-quiet,
+  .group:focus-visible .link-quiet,
+  .link-quiet[aria-current="page"] {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+
+  /* ---- Tratamiento cinematográfico de la imagen ------------------------ */
+
+  /* Grano de película: ruido estático en SVG, sin filtros en vivo.
+     Solo en los actos oscuros, donde el grano se percibe de verdad. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* Viñeta: cierra los bordes del plano, como una lente. */
+  .vignette::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(130% 95% at 50% 42%, transparent 48%, rgb(10 9 7 / 0.5) 100%);
+  }
+
+  /* Luz de ventana sobre una fotografía clara. */
+  .daylight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(115% 80% at 76% 8%, rgb(255 253 247 / 0.4), transparent 55%),
+      linear-gradient(185deg, transparent 58%, rgb(28 27 24 / 0.14));
+  }
+
+  /* Superficie de placeholder fotográfico (fotos aún no entregadas). */
+  .photo-placeholder {
+    background-color: var(--color-sand);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 0 0.12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(120% 90% at 78% 12%, rgb(255 253 248 / 0.55), transparent 58%),
+      linear-gradient(180deg, transparent 55%, rgb(28 27 24 / 0.06));
+  }
+  .photo-placeholder[data-tone="sage"] { background-color: #cfd5c9; }
+  .photo-placeholder[data-tone="shell"] { background-color: #e4dfd5; }
+  .photo-placeholder[data-tone="dusk"] { background-color: #c9c2b5; }
+
+  /* Marcador visual de dato pendiente (buscar data-pending en el DOM). */
+  [data-pending] {
+    font-variant-numeric: tabular-nums;
+    text-decoration: underline dotted 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  }
+
+  /* ---- Texto largo de artículos y páginas de área ---------------------- */
+  .prose-editorial {
+    --flow: 1.35em;
+  }
+  .prose-editorial > * + * { margin-top: var(--flow); }
+  .prose-editorial h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-subhead);
+    line-height: var(--text-subhead--line-height);
+    letter-spacing: var(--text-subhead--letter-spacing);
+    font-optical-sizing: auto;
+    margin-top: 2.4em;
+    color: var(--color-ink);
+  }
+  .prose-editorial h2 + * { margin-top: 0.9em; }
+  .prose-editorial h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-top: 2em;
+  }
+  .prose-editorial p { color: var(--color-ink-soft); }
+  .prose-editorial strong { color: var(--color-ink); font-weight: 500; }
+  .prose-editorial ul { margin-top: 1.1em; }
+  .prose-editorial li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--color-ink-soft);
+  }
+  .prose-editorial li + li { margin-top: 0.6em; }
+  .prose-editorial li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--color-sage);
+  }
+  /* Cita: lo que una persona podría estar pensando. */
+  .prose-editorial blockquote {
+    font-family: var(--font-serif);
+    font-size: var(--text-lead);
+    line-height: 1.38;
+    font-style: italic;
+    color: var(--color-ink);
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--color-sage);
+    margin-top: 1.6em;
+  }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  /* Rompe el contenedor para llevar un plano a sangre completa. */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
+
+/* Respiración: único movimiento ambiental del sitio. */
+@keyframes breathe {
+  0%, 100% { transform: scale(0.82); opacity: 0.5; }
+  45% { transform: scale(1); opacity: 1; }
+}
+.breathe { animation: breathe 9s var(--ease-breath) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
