@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { selectorOptions } from "@/content/selector";
+import { mailHref, waHref } from "@/content/site";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { Arrow } from "@/components/ui/Arrow";
@@ -10,13 +11,18 @@ import { Arrow } from "@/components/ui/Arrow";
 /**
  * Formulario de contacto.
  * ------------------------------------------------------------------
- * TODO(INTEGRACIÓN): falta conectar el envío. Hoy no manda nada: al
- * pulsar se muestra un aviso pidiendo usar teléfono o WhatsApp, para
- * no dar por enviada una solicitud que se perdería.
+ * El envío sale por WhatsApp: al pulsar se abre el chat del centro con
+ * el mensaje ya redactado a partir de los campos. La web es estática y
+ * no tiene servidor detrás, así que esta es la única forma de que una
+ * solicitud llegue de verdad; un formulario que "parece" enviar y se
+ * pierde es peor que no tenerlo.
  *
- * Para activarlo, sustituir `handleSubmit` por un envío real (una route
- * handler en /api/contacto, o un servicio tipo Formspree o Resend) y
- * revisar antes el consentimiento de datos con la política definitiva.
+ * Ventaja secundaria: no se almacena ningún dato personal en ningún
+ * sitio, lo que simplifica mucho el cumplimiento de RGPD.
+ *
+ * Si algún día se quiere envío por correo desde la propia web, hará
+ * falta un backend (route handler en /api/contacto, Formspree, Resend…)
+ * y revisar el consentimiento con la política definitiva.
  * ------------------------------------------------------------------
  */
 
@@ -30,11 +36,42 @@ export function ContactForm() {
   const isDuda = motivoParam === "duda";
   const [sent, setSent] = useState(false);
 
+  /** Redacta el mensaje de WhatsApp con lo que se ha rellenado. */
+  function composeMessage(form: HTMLFormElement): string {
+    const get = (name: string) =>
+      (new FormData(form).get(name) as string | null)?.trim() ?? "";
+    const nombre = get("nombre");
+    const lines = [ui.form.waIntro(nombre)];
+    const motivo = get("motivo");
+    if (motivo) lines.push(ui.form.reason + ": " + motivo);
+    const telefono = get("telefono");
+    if (telefono) lines.push(ui.form.phone + ": " + telefono);
+    const email = get("email");
+    if (email) lines.push(ui.form.email + ": " + email);
+    const preferencia = get("preferencia");
+    if (preferencia) lines.push(ui.form.preference + ": " + preferencia);
+    const mensaje = get("mensaje");
+    if (mensaje) lines.push("", mensaje);
+    return lines.join("\n");
+  }
+
   return (
     <form
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        const form = e.currentTarget;
+        // `noValidate` desactiva los avisos del navegador, así que aquí
+        // se piden a mano: sin esto se enviaría un mensaje sin nombre.
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        if (!waHref) {
+          setSent(true); // sin número configurado, solo queda avisar
+          return;
+        }
+        window.open(waHref + "?text=" + encodeURIComponent(composeMessage(form)), "_blank");
         setSent(true);
       }}
       className="space-y-9"
@@ -131,7 +168,7 @@ export function ContactForm() {
           className="group inline-flex min-h-11 items-center gap-3.5 font-sans text-body font-medium text-ink"
         >
           <span className="relative">
-            {ui.form.send}
+            {waHref ? ui.form.sendWhatsapp : ui.form.send}
             <span
               aria-hidden="true"
               className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-ink transition-transform duration-700 ease-[var(--ease-calm)] group-hover:origin-left group-hover:scale-x-100"
@@ -148,9 +185,17 @@ export function ContactForm() {
 
       <p id="form-estado" role="status" className="text-small">
         {sent ? (
-          <span className="text-ink">{ui.form.notConnected}</span>
+          <span className="text-ink">{waHref ? ui.form.waSent : ui.form.notConnected}</span>
         ) : (
-          <span className="text-muted">{ui.form.idle}</span>
+          <span className="text-muted">{waHref ? ui.form.waIdle : ui.form.idle}</span>
+        )}
+        {mailHref && (
+          <>
+            {" "}
+            <a href={mailHref} className="link-quiet">
+              {ui.form.orByEmail}
+            </a>
+          </>
         )}
       </p>
     </form>

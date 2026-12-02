@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hrefFor, locale, locales, localeTag, pick } from "@/content/locale";
-import { site } from "@/content/site";
+import { site, telHref } from "@/content/site";
 
 /**
  * Utilidades de SEO.
@@ -132,7 +132,9 @@ export function organizationNode() {
     // El centro atiende en los dos idiomas.
     availableLanguage: ["es", "ca"],
     // Solo datos confirmados: nada se inventa mientras siga pendiente.
-    ...(phone && { telephone: phone }),
+    // En formato internacional: es lo que esperan Google y los
+    // agregadores, aunque en pantalla se muestre agrupado.
+    ...(phone && { telephone: telHref ? telHref.replace("tel:", "") : phone }),
     ...(email && { email }),
     ...(address && {
       address: {

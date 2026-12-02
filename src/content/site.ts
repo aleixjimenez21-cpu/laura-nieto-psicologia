@@ -24,12 +24,12 @@ export const site = {
   /** TODO: dominio definitivo (o variable NEXT_PUBLIC_SITE_URL). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lauranieto.example",
   contact: {
-    /** TODO: teléfono visible, p. ej. "600 000 000". */
-    phone: null as string | null,
-    /** TODO: WhatsApp internacional sin "+", p. ej. "34600000000". */
-    whatsapp: null as string | null,
-    /** TODO: email de contacto. */
-    email: null as string | null,
+    /** Dato confirmado por el centro. */
+    phone: "614 43 10 72" as string | null,
+    /** El mismo número, en formato internacional sin "+", para wa.me. */
+    whatsapp: "34614431072" as string | null,
+    /** Dato confirmado por el centro. */
+    email: "Jnalcover.psico@gmail.com" as string | null,
     /** Dirección de la consulta presencial. */
     address: "Carrer Doctor Pere Güell, 3" as string | null,
     /** TODO(REVISAR): confirmar el código postal con el centro. */
@@ -61,6 +61,12 @@ export const placeholders = {
 } as const;
 
 /** Enlaces de contacto solo si el dato real existe. */
-export const telHref = site.contact.phone ? "tel:" + site.contact.phone.replace(/\s/g, "") : null;
+// El `tel:` va en formato internacional: así funciona igual si quien
+// llama está fuera de España o tiene el móvil con otra tarjeta.
+export const telHref = site.contact.whatsapp
+  ? "tel:+" + site.contact.whatsapp
+  : site.contact.phone
+    ? "tel:" + site.contact.phone.replace(/\s/g, "")
+    : null;
 export const waHref = site.contact.whatsapp ? "https://wa.me/" + site.contact.whatsapp : null;
 export const mailHref = site.contact.email ? "mailto:" + site.contact.email : null;

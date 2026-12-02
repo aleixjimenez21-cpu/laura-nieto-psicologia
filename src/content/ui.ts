@@ -34,6 +34,11 @@ export const ui = {
   explore: pick("Explorar", "Explorar"),
   selected: pick("Seleccionado", "Seleccionat"),
   call: pick("Llamar al", "Trucar al"),
+  callShort: pick("Llamar", "Trucar"),
+  whatsappAria: pick(
+    "Escribir por WhatsApp al centro",
+    "Escriure per WhatsApp al centre",
+  ),
 
   /* --- Hero ------------------------------------------------------ */
   heroHeadline: pick(
@@ -210,6 +215,21 @@ export const ui = {
       "No cal que entris en detall. Amb una idea general n'hi ha prou.",
     ),
     send: pick("Enviar solicitud", "Enviar sol·licitud"),
+    sendWhatsapp: pick("Enviar por WhatsApp", "Enviar per WhatsApp"),
+    /** Primera línea del mensaje que se abre en WhatsApp. */
+    waIntro: (nombre: string) =>
+      nombre
+        ? pick("Hola, soy " + nombre + ".", "Hola, sóc " + nombre + ".")
+        : pick("Hola, quería pedir cita.", "Hola, volia demanar cita."),
+    waIdle: pick(
+      "Al enviar se abre WhatsApp con el mensaje ya escrito; solo tienes que darle a enviar.",
+      "En enviar s'obre WhatsApp amb el missatge ja escrit; només has de prémer enviar.",
+    ),
+    waSent: pick(
+      "Se ha abierto WhatsApp con tu mensaje. Si no se ha abierto, puedes escribir al número o al correo.",
+      "S'ha obert WhatsApp amb el teu missatge. Si no s'ha obert, pots escriure al número o al correu.",
+    ),
+    orByEmail: pick("Escribir por correo", "Escriure per correu"),
     consent: pick(
       "He leído y acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud.",
       "He llegit i accepto la política de privacitat i el tractament de les meves dades per gestionar aquesta sol·licitud.",
