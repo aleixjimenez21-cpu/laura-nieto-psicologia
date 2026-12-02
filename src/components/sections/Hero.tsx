@@ -44,11 +44,25 @@ const appear = (delay: number) => ({
  * como un telón. El titular entra después, montado sobre la imagen:
  * lo primero que ve la persona es el espacio real, no un bloque de
  * texto sobre un fondo vacío.
+ *
+ * La composición es deliberadamente ASIMÉTRICA y se solapa: el titular
+ * se queda abajo a la izquierda, dentro del plano, y el bloque de texto
+ * entra como un panel de papel que MUERDE la esquina inferior derecha
+ * de la fotografía. Ese solape es lo que da profundidad; dos bloques
+ * apilados y alineados, por muy limpios que sean, se leen como
+ * plantilla.
+ *
+ * Al solaparse, el panel tapa parte del plano, así que la imagen es más
+ * alta de lo que parece: lo que se ve de ella sigue siendo un
+ * cinemascope completo.
  * ------------------------------------------------------------------
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative pt-20 lg:pt-24">
+    // overflow-hidden: el panel de papel se prolonga hasta el borde
+    // derecho de la pantalla con un pseudoelemento ancho, y aquí se
+    // recorta. Sin esto aparecería scroll horizontal.
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-20 lg:pt-24">
       {/* Plano a sangre: rompe el contenedor de lado a lado. */}
       <div className="full-bleed">
         <Cinema
@@ -62,13 +76,20 @@ export function Hero() {
           treatment="vignette"
           scrim
           parallax={40}
-          className="h-[46svh] min-h-[300px] md:h-auto"
+          className="h-[52svh] min-h-[320px] md:h-[64svh] lg:h-[72svh]"
         >
-          <Container className="flex h-full items-end pb-7 md:pb-10 lg:pb-14">
+          {/* Degradado propio, además del `scrim` de Cinema: el titular
+              es ahora mucho mayor y sus últimas líneas caen sobre la
+              zona clara de la madera, donde se perdía el contraste. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-night/85 via-night/45 to-transparent"
+          />
+          <Container className="relative flex h-full items-end pb-16 md:pb-24 lg:pb-32">
             {/* Titular principal del centro, montado sobre el plano. */}
             <h1
               id="hero-title"
-              className="max-w-[13ch] pr-4 font-serif text-[clamp(2.125rem,0.9rem+4.9vw,5.75rem)] leading-[0.98] tracking-[-0.03em] font-[330] text-night-paper md:max-w-[15ch]"
+              className="max-w-[12ch] pr-4 font-serif text-[clamp(2.25rem,0.8rem+5.6vw,7rem)] leading-[0.94] tracking-[-0.035em] font-[320] text-night-paper md:max-w-[13ch]"
             >
               <HeadlineLine index={0}>{ui.heroHeadline[0]}</HeadlineLine>{" "}
               <HeadlineLine index={1}>{ui.heroHeadline[1]}</HeadlineLine>
@@ -77,29 +98,33 @@ export function Hero() {
         </Cinema>
       </div>
 
-      {/* Bajo el plano, sobre papel: el mensaje y las acciones. */}
-      <Container grid className="pb-12 pt-10 md:pt-12 lg:pb-16 lg:pt-14">
-        <motion.p
+      {/* Panel de papel que muerde la esquina de la fotografía. */}
+      <Container grid className="relative z-10 pb-12 lg:pb-16">
+        <motion.div
           {...appear(heroTimeline.text)}
-          className="col-span-full max-w-[22ch] font-serif text-heading font-[340] md:col-span-5 lg:col-span-5"
+          className="relative col-span-full -mt-10 bg-paper pr-0 pt-9 after:absolute after:inset-y-0 after:left-full after:w-[50vw] after:bg-paper after:content-[''] md:col-span-7 md:-mt-16 md:pr-10 md:pt-12 lg:col-span-7 lg:col-start-6 lg:-mt-28 lg:pl-14 lg:pt-16"
         >
-          {ui.heroLead}
-        </motion.p>
-
-        <div className="col-span-full mt-8 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-7 lg:mt-0 lg:self-end">
-          <motion.p {...appear(heroTimeline.text + 0.1)} className="max-w-[42ch] text-body text-ink-soft">
+          {/* Filete corto como marca de entrada del panel. */}
+          <span aria-hidden="true" className="mb-7 block h-px w-14 bg-sage lg:mb-9" />
+          <p className="max-w-[20ch] font-serif text-[clamp(1.5rem,0.9rem+1.9vw,2.6rem)] leading-[1.1] tracking-[-0.02em] font-[340]">
+            {ui.heroLead}
+          </p>
+          <motion.p
+            {...appear(heroTimeline.text + 0.1)}
+            className="mt-7 max-w-[42ch] text-body text-ink-soft"
+          >
             {ui.heroBody}
           </motion.p>
           <motion.div
             {...appear(heroTimeline.ctas)}
-            className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3"
+            className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3"
           >
             <CtaLink href={appointmentHref}>{ui.bookAppointment}</CtaLink>
             <TextLink href={routes.equipo} className="text-body text-ink-soft">
               {ui.knowCentre}
             </TextLink>
           </motion.div>
-        </div>
+        </motion.div>
       </Container>
 
       {/* Pie del acto: modalidad y firma profesional. */}

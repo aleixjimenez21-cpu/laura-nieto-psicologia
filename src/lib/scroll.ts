@@ -27,8 +27,11 @@ export function scrollToElement(id: string, options?: { reduced?: boolean | null
   if (typeof window === "undefined") return;
   const el = document.getElementById(id);
   if (!el) return;
+  scrollToY(Math.round(el.getBoundingClientRect().top + window.scrollY), options);
+}
 
-  const target = Math.round(el.getBoundingClientRect().top + window.scrollY);
+export function scrollToY(target: number, options?: { reduced?: boolean | null }) {
+  if (typeof window === "undefined") return;
 
   if (options?.reduced) {
     window.scrollTo({ top: target, behavior: "instant" });

@@ -33,7 +33,11 @@ function Principle({ word, text }: { word: string; text: string }) {
       <motion.div style={{ opacity }} className="grid gap-4 md:gap-5">
         <motion.h3
           style={{ x }}
-          className="font-serif text-[clamp(2.5rem,1rem+4.6vw,5.5rem)] leading-[0.95] tracking-[-0.03em] font-[320]"
+          // whitespace-nowrap + sangrado: las palabras largas llegan a
+          // tocar el borde derecho de la pantalla. Es intencionado, y se
+          // lee como tal porque el filete de cada principio sangra con
+          // ellas: lo que se sale de la columna es el bloque entero.
+          className="whitespace-nowrap font-serif text-[clamp(2.5rem,1rem+5.4vw,6.5rem)] leading-[0.95] tracking-[-0.035em] font-[320]"
         >
           {word}
         </motion.h3>
@@ -72,7 +76,7 @@ export function Manifesto() {
           </div>
         </div>
 
-        <ul className="col-span-full mt-16 lg:col-span-6 lg:col-start-7 lg:mt-0 lg:pt-20">
+        <ul className="col-span-full mt-16 lg:col-span-6 lg:col-start-7 lg:-mr-[4vw] lg:mt-0 lg:pt-20 xl:-mr-[7vw]">
           {principles.map((p) => (
             <Principle key={p.word} {...p} />
           ))}

@@ -1,10 +1,17 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
 import { useRef, useState } from "react";
 import { steps } from "@/content/steps";
 import { cn } from "@/lib/cn";
 import { duration, easeBreath, easeCalm } from "@/lib/motion";
+import { scrollToY } from "@/lib/scroll";
 import { ui } from "@/content/ui";
 import { Container } from "@/components/ui/Container";
 import { LineReveal } from "@/components/ui/LineReveal";
@@ -13,10 +20,27 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const TITLE = ui.stepsTitle;
 
-/** Desktop: narrativa sticky controlada por el scroll. */
+/**
+ * Narrativa anclada, controlada por el scroll.
+ * ------------------------------------------------------------------
+ * El bloque se queda fijo mientras la página sigue avanzando por
+ * debajo: el numeral gira 01 → 04 y cada fase se abre a su paso. Es el
+ * momento de la web en el que el scroll deja de mover cosas y pasa a
+ * contar algo.
+ *
+ * Funciona TAMBIÉN en móvil, en una sola columna. Antes era exclusivo
+ * de escritorio y en el teléfono quedaba una lista plana; como la
+ * mayoría entra desde el móvil, el trabajo se veía justo donde no
+ * estaba.
+ *
+ * Con `prefers-reduced-motion` no se ancla nada: se sirve la versión
+ * en lista, con todo el contenido a la vista.
+ * ------------------------------------------------------------------
+ */
 function StickySteps() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
@@ -29,23 +53,31 @@ function StickySteps() {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const span = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + span * ((i + 0.5) / steps.length), behavior: "smooth" });
+    // Con el scroll suave nativo este salto se queda a medias (ver
+    // lib/scroll.ts), así que se anima a mano.
+    scrollToY(Math.round(top + span * ((i + 0.5) / steps.length)), { reduced: reduce });
   };
 
   const step = steps[active];
 
   return (
-    <div ref={track} className="relative hidden h-[360vh] lg:block">
+    <div ref={track} className="relative h-[330vh] md:h-[360vh]">
       <div className="sticky top-0 flex h-svh items-center">
-        <Container grid className="h-[min(76svh,720px)]">
-          <div className="col-span-6 flex flex-col justify-between">
+        <Container grid className="h-[min(82svh,720px)] lg:h-[min(76svh,720px)]">
+          <div className="col-span-full flex flex-col justify-between lg:col-span-6">
             <div>
               <SectionLabel index="05">{ui.stepsLabel}</SectionLabel>
-              <LineReveal id="steps-title" lines={TITLE} className="font-serif text-heading lg:text-[clamp(2.25rem,1rem+2.4vw,3.5rem)]" />
+              <LineReveal
+                id="steps-title"
+                lines={TITLE}
+                className="max-w-[14ch] font-serif text-title font-[340] md:max-w-none lg:text-[clamp(2.25rem,1rem+2.4vw,3.5rem)]"
+              />
             </div>
 
-            <div aria-hidden="true" className="flex items-end gap-4">
-              <div className="relative h-[0.86em] overflow-hidden font-serif text-[clamp(9rem,15vw,15rem)] leading-[0.86] tracking-[-0.04em] font-[300] tabular">
+            {/* En móvil el numeral se queda abajo del todo, de ancla
+                visual fija mientras el texto cambia a su lado. */}
+            <div aria-hidden="true" className="mt-8 flex items-end gap-4 lg:mt-0">
+              <div className="relative h-[0.86em] overflow-hidden font-serif text-[clamp(5rem,26vw,15rem)] leading-[0.86] tracking-[-0.04em] font-[300] tabular">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={step.number}
@@ -63,7 +95,7 @@ function StickySteps() {
             </div>
           </div>
 
-          <ol className="relative col-span-5 col-start-8 self-center">
+          <ol className="relative col-span-full self-center lg:col-span-5 lg:col-start-8">
             {/* Trazo de progreso */}
             <span aria-hidden="true" className="absolute bottom-3 left-[5px] top-3 w-px bg-line" />
             <motion.span
@@ -75,7 +107,7 @@ function StickySteps() {
               const isActive = i === active;
               const done = i < active;
               return (
-                <li key={s.number} className="relative pl-12">
+                <li key={s.number} className="relative pl-8 md:pl-12">
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -88,7 +120,7 @@ function StickySteps() {
                     onClick={() => goTo(i)}
                     aria-current={isActive ? "step" : undefined}
                     className={cn(
-                      "block w-full cursor-pointer py-3 text-left font-serif text-[1.75rem] leading-tight tracking-[-0.01em] transition-colors duration-700",
+                      "block w-full cursor-pointer py-2.5 text-left font-serif text-[1.3rem] leading-tight tracking-[-0.01em] transition-colors duration-700 md:py-3 md:text-[1.75rem]",
                       isActive ? "text-ink" : "text-muted hover:text-ink-soft",
                     )}
                   >
@@ -103,7 +135,9 @@ function StickySteps() {
                         transition={{ duration: duration.base, ease: easeBreath }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-[40ch] pb-7 pt-1 text-body text-ink-soft">{s.short}</p>
+                        <p className="max-w-[40ch] pb-5 pt-1 text-small text-ink-soft md:pb-7 md:text-body">
+                          {s.short}
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -117,10 +151,10 @@ function StickySteps() {
   );
 }
 
-/** Móvil/tablet: timeline vertical, todo el contenido visible. */
+/** Alternativa sin anclaje, para `prefers-reduced-motion`. */
 function TimelineSteps() {
   return (
-    <div className="py-24 md:py-32 lg:hidden">
+    <div className="py-24 md:py-32">
       <Container>
         <SectionLabel index="05">{ui.stepsLabel}</SectionLabel>
         <LineReveal id="steps-title-m" lines={TITLE} className="max-w-[16ch] font-serif text-title font-[340] md:max-w-none" />
@@ -144,10 +178,10 @@ function TimelineSteps() {
 }
 
 export function Steps() {
+  const reduce = useReducedMotion();
   return (
     <section id="como-empezar" aria-label={ui.stepsLabel} className="border-t border-line">
-      <StickySteps />
-      <TimelineSteps />
+      {reduce ? <TimelineSteps /> : <StickySteps />}
     </section>
   );
 }
