@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------
+# Netlify
+#
+# La web son DOS builds del mismo código (castellano en la raíz, catalán
+# en /ca), así que el comando no es `next build` sino el script que hace
+# los dos y los monta. Por eso tampoco hay plugin de Next: lo que se
+# publica es un export estático ya montado.
+# ---------------------------------------------------------------------
+
+[build]
+  command = "scripts/build-bilingue.sh"
+  publish = "sitio-estatico"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_SITE_URL = "https://jnalcover.com"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# En las previsualizaciones el dominio canónico no es el de producción.
+# Sin esto, una preview publicaría canónicas y sitemap apuntando a
+# jnalcover.com y Google podría indexar la preview como si fuera la web.
+[context.deploy-preview.build.environment]
+  NEXT_PUBLIC_SITE_URL = "https://deploy-preview.jnalcover.netlify.app"
+
+[context.branch-deploy.build.environment]
+  NEXT_PUBLIC_SITE_URL = "https://branch.jnalcover.netlify.app"
+
+# ---------------------------------------------------------------------
+# Cabeceras
+# ---------------------------------------------------------------------
+
+# Los assets de Next llevan un hash en el nombre: cuando cambia el
+# contenido, cambia el nombre. Así que se pueden cachear para siempre.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Esta web no usa cámara, micrófono ni ubicación. Decirlo cierra la
+    # puerta a que un script de terceros lo intente.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Las previsualizaciones no deben indexarse nunca.
+[[context.deploy-preview.headers]]
+  for = "/*"
+  [context.deploy-preview.headers.values]
+    X-Robots-Tag = "noindex"
+
+[[context.branch-deploy.headers]]
+  for = "/*"
+  [context.branch-deploy.headers.values]
+    X-Robots-Tag = "noindex"

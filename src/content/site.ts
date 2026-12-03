@@ -22,8 +22,14 @@ export const site = {
     /** TODO: número de colegiada. */
     collegiateNumber: "33304" as string | null,
   },
-  /** TODO: dominio definitivo (o variable NEXT_PUBLIC_SITE_URL). */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lauranieto.example",
+  /**
+   * Dominio de producción. Se puede sobrescribir con
+   * NEXT_PUBLIC_SITE_URL para previsualizaciones (Netlify lo hace en
+   * las deploy previews). De aquí salen las URL canónicas, el sitemap,
+   * los hreflang y los datos estructurados, así que si está mal, está
+   * mal en todas partes a la vez.
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jnalcover.com",
   contact: {
     /** Dato confirmado por el centro. */
     phone: "614 43 10 72" as string | null,
