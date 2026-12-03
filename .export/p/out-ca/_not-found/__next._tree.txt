@@ -1,0 +1,2 @@
+:HL["/laura-nieto-psicologia/ca/_next/static/chunks/193tc8cdys_7_.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"jr-KkVtlB_myvf3sI0Fkc"}
