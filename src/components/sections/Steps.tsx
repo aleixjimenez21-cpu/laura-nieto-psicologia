@@ -77,7 +77,13 @@ function StickySteps() {
             {/* En móvil el numeral se queda abajo del todo, de ancla
                 visual fija mientras el texto cambia a su lado. */}
             <div aria-hidden="true" className="mt-8 flex items-end gap-4 lg:mt-0">
-              <div className="relative h-[0.86em] overflow-hidden font-serif text-[clamp(5rem,26vw,15rem)] leading-[0.86] tracking-[-0.04em] font-[300] tabular">
+              {/* La caja tiene que ser 1em justos: es la ventana por la
+                  que el numeral entra rodando, y recortarla más (0.86em,
+                  como estaba) comía el pie de los dígitos en pantallas
+                  estrechas, donde la cifra es enorme. Con 1em y el mismo
+                  interlineado el glifo cabe entero y el rodillo sigue
+                  siendo limpio. */}
+              <div className="relative h-[1em] overflow-hidden font-serif text-[clamp(5rem,24vw,15rem)] leading-[1] tracking-[-0.04em] font-[300] tabular">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={step.number}
