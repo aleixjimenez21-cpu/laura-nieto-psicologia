@@ -7,4 +7,4 @@ Disallow: /ca/aviso-legal
 Disallow: /ca/privacidad
 Disallow: /ca/cookies
 
-Sitemap: https://lauranieto.example/sitemap.xml
+Sitemap: https://www.jnalcover.com/sitemap.xml

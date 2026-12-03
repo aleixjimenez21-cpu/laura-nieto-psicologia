@@ -1,0 +1,70 @@
+/* ==========================================================================
+   PALETAS ALTERNATIVAS (no se importa en el proyecto)
+   --------------------------------------------------------------------------
+   La dirección artística en uso es "Actos": papel cálido con cortes a
+   oscuro. Como todo el color del sitio vive en los tokens de globals.css,
+   cambiar de paleta es sustituir un bloque, sin tocar un solo componente.
+
+   Para probar una: copia su bloque sobre los tokens de color equivalentes
+   en globals.css (dentro de @theme) y recarga. Nada más.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A · NOCTURNO INTEGRAL
+   Toda la web en oscuro cálido, la fotografía como única fuente de luz.
+   Más impacto; a valorar que puede leerse como "lujo" más que "cercanía".
+   Requiere además invertir los actos en src/app/page.tsx: los componentes
+   que hoy usan tone="light" pasarían a tone="night".
+   -------------------------------------------------------------------------- */
+.theme-nocturno {
+  --color-paper: #121110;
+  --color-shell: #1b1a17;
+  --color-sand: #2a2822;
+  --color-line: #34312a;
+  --color-muted: #938d80;
+  --color-ink-soft: #cdc8bd;
+  --color-ink: #edeae3;
+  --color-brand: #8e9a88;
+  --color-brand-deep: #b9c4b2;
+  --color-brand-mist: #22271f;
+  --color-brand-light: #b9c4b2;
+}
+
+/* --------------------------------------------------------------------------
+   B · LUZ TOTAL (documental)
+   Sin cortes a oscuro: la diferencia la ponen el encuadre y el grano.
+   Más luminoso y accesible; el recorrido pierde los "golpes" de cine.
+   Para usarla, además de los tokens, cambiar a tone="shell" los actos
+   oscuros de la Home (Pause, Manifesto, Closing) y quitarles `cinematic`.
+   -------------------------------------------------------------------------- */
+.theme-luz {
+  --color-paper: #f6f4ee;
+  --color-shell: #eceade;
+  --color-sand: #ddd8c9;
+  --color-line: #d3cdbd;
+  --color-muted: #5f5a51;
+  --color-ink-soft: #35332e;
+  --color-ink: #1a1916;
+  --color-brand: #7e8c79;
+  --color-brand-deep: #475440;
+  --color-brand-mist: #e3e7dd;
+}
+
+/* --------------------------------------------------------------------------
+   C · TINTA FRÍA
+   Variante más sobria: piedra gris en lugar de papel cálido y acento
+   azul-verdoso. Útil si en algún momento el centro quiere un tono más
+   clínico y menos doméstico.
+   -------------------------------------------------------------------------- */
+.theme-tinta {
+  --color-paper: #f1f1ef;
+  --color-shell: #e6e7e4;
+  --color-sand: #d5d7d2;
+  --color-line: #cbcdc8;
+  --color-muted: #5c5f5c;
+  --color-ink-soft: #333634;
+  --color-ink: #171918;
+  --color-brand: #7f9490;
+  --color-brand-deep: #41534f;
+  --color-brand-mist: #dde3e1;
+}
