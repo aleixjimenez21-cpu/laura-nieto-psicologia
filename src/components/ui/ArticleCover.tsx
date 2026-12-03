@@ -1,25 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/content/articles";
 import { articleHref, readingMinutes } from "@/content/articles";
+import { coverFor } from "@/content/covers";
 import { cn } from "@/lib/cn";
 
 /**
  * Portada de artículo.
  * ------------------------------------------------------------------
- * Portadas TIPOGRÁFICAS, no fotográficas. Es una decisión, no una
- * limitación: las únicas fotos disponibles son las del local, y
- * repetirlas en ocho artículos o rellenar con banco de imágenes —dos
- * manos entrelazadas, una chica mirando por la ventana— es justo lo
- * que hace que una web de psicología parezca igual que las demás. La
- * prensa buena resuelve esto con tipografía y color, y aquí hay una
- * paleta de marca con la que hacerlo.
+ * La fotografía ocupa la pieza entera y el titular va encima, sobre un
+ * degradado oscuro. Es lo contrario de la versión anterior, que dejaba
+ * el centro vacío: aquí no hay hueco muerto, la imagen hace el trabajo
+ * de atraer y la tipografía el de contar.
  *
- * El tratamiento se reparte por posición, no por categoría: así la
- * rejilla nunca deja dos portadas iguales pegadas, ni en horizontal ni
- * en vertical, a dos o a tres columnas. Y como el orden de los
- * artículos es el mismo en castellano y en catalán, y los destacados
- * de la Home son los tres primeros, un mismo artículo lleva siempre la
- * misma portada en los dos idiomas y en las dos páginas.
+ * Dirección de arte: luz natural, objetos cotidianos, interiores
+ * tranquilos. Ninguna persona. No es un capricho estético: una foto de
+ * una supuesta paciente en una consulta sería una foto falsa en una web
+ * sanitaria, y eso no se hace. Con objetos y luz se dice lo mismo sin
+ * afirmar nada que no sea cierto.
+ *
+ * Si un artículo todavía no tiene foto, `coverFor` devuelve null y la
+ * portada cae en un tratamiento de color de la paleta, repartido por
+ * posición para que no queden dos iguales pegadas. Así se puede ir
+ * añadiendo fotos de una en una sin que nada se rompa por el camino.
  * ------------------------------------------------------------------
  */
 const tratamientos = [
@@ -36,11 +39,12 @@ export function ArticleCover({
 }: {
   article: Article;
   index: number;
-  /** El índice del blog tiene sitio para la entradilla; la home no. */
+  /** El índice del blog tiene sitio para la entradilla; la Home no. */
   lead?: boolean;
 }) {
+  const foto = coverFor(article.slug);
   const t = tratamientos[index % tratamientos.length];
-  const oscuro = t.fondo.startsWith("bg-night") || t.fondo.startsWith("bg-wine");
+  const oscuro = !!foto || t.fondo.startsWith("bg-night") || t.fondo.startsWith("bg-wine");
 
   return (
     <Link href={articleHref(article)} className="group block">
@@ -48,13 +52,40 @@ export function ArticleCover({
         <div
           className={cn(
             "relative flex aspect-[4/3] flex-col justify-between overflow-hidden p-6 sm:aspect-[4/5] md:p-7",
-            t.fondo,
+            foto ? "bg-night text-night-paper" : t.fondo,
             oscuro && "grain",
           )}
         >
+          {foto && (
+            <>
+              <Image
+                src={foto.src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                placeholder="blur"
+                blurDataURL={foto.blurDataURL}
+                className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-calm)] group-hover:scale-[1.04]"
+              />
+              {/* Velo: sin él el titular blanco baila según la foto.
+                  Oscurece de abajo arriba, que es donde va el texto. */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/35 to-night/10"
+              />
+            </>
+          )}
+
           <div className="relative flex items-baseline justify-between gap-4">
-            <span className={cn("font-sans text-micro", t.etiqueta)}>{article.category}</span>
-            <span className={cn("font-serif text-small tabular", t.etiqueta)}>
+            <span className={cn("font-sans text-micro", foto ? "text-night-paper/85" : t.etiqueta)}>
+              {article.category}
+            </span>
+            <span
+              className={cn(
+                "tabular font-serif text-small",
+                foto ? "text-night-paper/70" : t.etiqueta,
+              )}
+            >
               {String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -67,10 +98,15 @@ export function ArticleCover({
               aria-hidden="true"
               className={cn(
                 "mb-5 block h-px w-10 origin-left transition-transform duration-700 ease-[var(--ease-calm)] group-hover:scale-x-[2.6]",
-                t.filete,
+                foto ? "bg-night-paper/60" : t.filete,
               )}
             />
-            <h3 className="font-serif text-[clamp(1.375rem,1rem+1.15vw,1.9rem)] leading-[1.12] tracking-[-0.015em] font-[350]">
+            <h3
+              className={cn(
+                "font-serif text-[clamp(1.375rem,1rem+1.15vw,1.9rem)] leading-[1.12] tracking-[-0.015em] font-[350]",
+                foto && "text-night-paper",
+              )}
+            >
               {article.listTitle ?? article.title}
             </h3>
           </div>
