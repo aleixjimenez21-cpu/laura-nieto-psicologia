@@ -43,6 +43,24 @@ export const site = {
     /** Ficha del centro en Google Maps, facilitada por el cliente. */
     mapsUrl: "https://maps.app.goo.gl/qia5ta1q5UMnht6j9" as string | null,
   },
+  /**
+   * Identificación legal, obligatoria en el aviso legal (art. 10 LSSI).
+   * TODO(DATOS REALES): sin esto, las páginas legales no se pueden dar
+   * por buenas ni quitar del `noindex`.
+   */
+  legal: {
+    /** Nombre fiscal: la sociedad, o el nombre completo si es autónoma. */
+    entity: null as string | null,
+    /** NIF o CIF. */
+    taxId: null as string | null,
+    /** Domicilio fiscal si es distinto del de la consulta. */
+    fiscalAddress: null as string | null,
+    /** Colegio profesional en el que está colegiada. */
+    college: null as string | null,
+    /** Empresa que aloja la web, con su país. */
+    host: null as string | null,
+  },
+
   session: {
     /** Dato confirmado por el centro. */
     durationMinutes: 50,
@@ -58,6 +76,10 @@ export const placeholders = {
   collegiate: pick("[PENDIENTE]", "[PENDENT]"),
   schedule: pick("[HORARIO]", "[HORARI]"),
   date: pick("[FECHA]", "[DATA]"),
+  entity: pick("[RAZÓN SOCIAL]", "[RAÓ SOCIAL]"),
+  taxId: pick("[NIF]", "[NIF]"),
+  college: pick("[COLEGIO PROFESIONAL]", "[COL·LEGI PROFESSIONAL]"),
+  host: pick("[PROVEEDOR DE ALOJAMIENTO]", "[PROVEÏDOR D'ALLOTJAMENT]"),
 } as const;
 
 /** Enlaces de contacto solo si el dato real existe. */

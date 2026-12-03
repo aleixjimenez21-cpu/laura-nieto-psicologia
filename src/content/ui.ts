@@ -205,6 +205,13 @@ export const ui = {
   footerContact: pick("Contacto", "Contacte"),
   footerCollegiate: pick("colegiada:", "col·legiada:"),
   legalLabel: pick("Legal", "Legal"),
+  legal: {
+    updated: pick("Última actualización:", "Darrera actualització:"),
+    draftNotice: pick(
+      "Documento provisional. Faltan datos de identificación del titular (razón social, NIF, colegio profesional, número de colegiada y proveedor de alojamiento) y queda pendiente la revisión por un profesional del derecho antes de publicarlo en el dominio definitivo.",
+      "Document provisional. Falten dades d'identificació del titular (raó social, NIF, col·legi professional, número de col·legiada i proveïdor d'allotjament) i queda pendent la revisió per un professional del dret abans de publicar-lo al domini definitiu.",
+    ),
+  },
 
   /* --- Formulario de contacto ------------------------------------ */
   form: {
@@ -254,6 +261,31 @@ export const ui = {
     ),
   },
 
+
+  /* --- Consentimiento ------------------------------------------ */
+  consent: {
+    label: pick("Aviso de contenido externo", "Avís de contingut extern"),
+    title: pick(
+      "Esta web no usa cookies ni te rastrea.",
+      "Aquest web no fa servir galetes ni et rastreja.",
+    ),
+    body: pick(
+      "Lo único que viene de fuera es el mapa de Google en la página de Contacto. ¿Quieres que se cargue solo cuando llegues? Si prefieres que no, podrás abrirlo tú con un clic.",
+      "L'únic que ve de fora és el mapa de Google a la pàgina de Contacte. Vols que es carregui sol quan hi arribis? Si prefereixes que no, el podràs obrir tu amb un clic.",
+    ),
+    accept: pick("Cargar el mapa", "Carregar el mapa"),
+    reject: pick("No, gracias", "No, gràcies"),
+    more: pick("Más detalle", "Més detall"),
+    change: pick("Preferencias de privacidad", "Preferències de privacitat"),
+    changed: pick("Preferencia guardada.", "Preferència desada."),
+    currentYes: pick("Ahora mismo: el mapa se carga solo.", "Ara mateix: el mapa es carrega sol."),
+    currentNo: pick(
+      "Ahora mismo: el mapa solo se carga si lo pides.",
+      "Ara mateix: el mapa només es carrega si el demanes.",
+    ),
+    currentUndecided: pick("Todavía no lo has decidido.", "Encara no ho has decidit."),
+    ask: pick("Volver a preguntarme", "Tornar-m'ho a preguntar"),
+  },
 
   /* --- Mapa --------------------------------------------------- */
   map: {

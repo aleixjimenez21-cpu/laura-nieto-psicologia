@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StickyActions } from "@/components/layout/StickyActions";
+import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { locale, localeTag } from "@/content/locale";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
           <StickyActions />
           <WhatsAppFab />
+          <ConsentBanner />
         </MotionProvider>
       </body>
     </html>

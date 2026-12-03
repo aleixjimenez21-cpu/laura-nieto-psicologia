@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
+import { useConsent } from "@/lib/consent";
 
 /**
  * Mapa de ubicación.
@@ -17,12 +18,17 @@ import { ui } from "@/content/ui";
  * delicado. Este patrón —cargar bajo demanda— es el que permite tener
  * mapa sin pedir consentimiento previo de terceros.
  *
+ * Si la persona ya ha dicho que sí en el aviso de contenido externo,
+ * el mapa aparece directamente y se ahorra el clic.
+ *
  * Por el mismo motivo se usa el dominio sin cookies de Google
  * (maps.google.com con output=embed) y no hace falta clave de API.
  * ------------------------------------------------------------------
  */
 export function LocationMap() {
-  const [loaded, setLoaded] = useState(false);
+  const [clicked, setClicked] = useState(false);
+  const consented = useConsent("mapas");
+  const loaded = clicked || consented;
 
   const address = site.contact.address;
   if (!address) return null;
@@ -62,7 +68,7 @@ export function LocationMap() {
             </p>
             <button
               type="button"
-              onClick={() => setLoaded(true)}
+              onClick={() => setClicked(true)}
               className="link-rule mt-6 font-sans text-small"
             >
               {ui.map.load}

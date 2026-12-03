@@ -1,6 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { appointmentHref, areaNav, legalNav, mainNav, secondaryNav } from "@/content/navigation";
+import {
+  appointmentHref,
+  areaNav,
+  legalNav,
+  mainNav,
+  routes,
+  secondaryNav,
+} from "@/content/navigation";
 import { placeholders, site } from "@/content/site";
 import { Arrow } from "@/components/ui/Arrow";
 import { Container } from "@/components/ui/Container";
@@ -111,6 +118,9 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+          {/* Acceso directo a la decisión sobre el mapa: retirarla debe
+              costar lo mismo que darla. */}
+          <FooterLink href={routes.cookies}>{ui.consent.change}</FooterLink>
           {/* Un segundo acceso al idioma: quien baja hasta el pie suele
               estar buscando precisamente estos enlaces de servicio. */}
           <LanguageSwitch />
