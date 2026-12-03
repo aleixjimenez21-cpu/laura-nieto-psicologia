@@ -175,8 +175,8 @@ export const ui = {
     ["El que explica", "qui ja hi ha vingut."],
   ),
   reviewsNote: pick(
-    "Opiniones de personas que han pasado por el centro, publicadas con su permiso y sin firma para preservar su privacidad.",
-    "Opinions de persones que han passat pel centre, publicades amb el seu permís i sense signatura per preservar-ne la privacitat.",
+    "Opiniones de personas que han pasado por el centro, publicadas con su permiso y firmadas solo con el nombre para preservar su privacidad.",
+    "Opinions de persones que han passat pel centre, publicades amb el seu permís i signades només amb el nom per preservar-ne la privacitat.",
   ),
   reviewsStars: (n: number) =>
     pick(n + " de 5 estrellas", n + " de 5 estrelles"),

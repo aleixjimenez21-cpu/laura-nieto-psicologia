@@ -34,30 +34,40 @@ const tratamientos = [
     fondo: "bg-night text-night-paper",
     estrella: "text-brand-light",
     comilla: "text-brand-light/35",
+    firma: "text-night-muted",
+    filete: "bg-brand-light/45",
     grano: true,
   },
   {
     fondo: "bg-brand-mist text-brand-deep",
     estrella: "text-accent",
     comilla: "text-brand-deep/25",
+    firma: "text-brand-deep/70",
+    filete: "bg-brand-deep/35",
     grano: false,
   },
   {
     fondo: "bg-wine text-wine-paper",
     estrella: "text-accent-light",
     comilla: "text-accent-light/35",
+    firma: "text-wine-muted",
+    filete: "bg-accent-light/45",
     grano: true,
   },
   {
     fondo: "bg-shell text-ink",
     estrella: "text-brand-deep",
     comilla: "text-brand-deep/20",
+    firma: "text-muted",
+    filete: "bg-brand-deep/30",
     grano: false,
   },
   {
     fondo: "bg-brand-deep text-night-paper",
     estrella: "text-brand-light",
     comilla: "text-brand-light/35",
+    firma: "text-brand-light/80",
+    filete: "bg-brand-light/45",
     grano: true,
   },
 ];
@@ -187,9 +197,20 @@ function Cartel({ resena, index }: { resena: Resena; index: number }) {
           </span>
         </div>
 
-        <blockquote className="relative mt-8 font-serif text-[clamp(1.0625rem,0.95rem+0.4vw,1.3rem)] leading-[1.45] tracking-[-0.006em] font-[340]">
-          <p>{resena.texto}</p>
-        </blockquote>
+        <figcaption className="relative mt-8">
+          <blockquote className="font-serif text-[clamp(1.0625rem,0.95rem+0.4vw,1.3rem)] leading-[1.45] tracking-[-0.006em] font-[340]">
+            <p>{resena.texto}</p>
+          </blockquote>
+
+          {/* Las anónimas no dejan hueco vacío: el cartel simplemente
+              termina en el texto, que es como se lee mejor. */}
+          {resena.firma && (
+            <p className={cn("mt-5 flex items-center gap-3 font-sans text-micro", t.firma)}>
+              <span aria-hidden="true" className={cn("h-px w-6", t.filete)} />
+              {resena.firma}
+            </p>
+          )}
+        </figcaption>
       </figure>
     </li>
   );
