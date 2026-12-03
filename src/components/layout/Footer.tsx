@@ -98,6 +98,17 @@ export function Footer() {
                 )}
               </address>
             </li>
+            {/* El horario también aquí: quien baja al pie suele estar
+                comprobando si abren hoy, no leyendo la web. */}
+            {site.contact.schedule && (
+              <li className="py-1.5 text-muted">
+                {site.contact.schedule.map((linea) => (
+                  <span key={linea} className="block">
+                    {linea}
+                  </span>
+                ))}
+              </li>
+            )}
           </Column>
         </div>
 

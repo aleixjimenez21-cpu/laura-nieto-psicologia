@@ -100,7 +100,7 @@ const ORG_ID = abs("/") + "#centro";
 
 /** Ficha del centro. Base de todos los demás nodos. */
 export function organizationNode() {
-  const { phone, email, address, postalCode, locationShort, schedule } = site.contact;
+  const { phone, email, address, postalCode, locationShort, openingHours } = site.contact;
   return {
     "@type": ["Psychologist", "LocalBusiness"],
     "@id": ORG_ID,
@@ -148,7 +148,7 @@ export function organizationNode() {
       },
     }),
     ...(locationShort && { areaServed: locationShort }),
-    ...(schedule && { openingHours: schedule }),
+    ...(openingHours && { openingHours }),
   };
 }
 

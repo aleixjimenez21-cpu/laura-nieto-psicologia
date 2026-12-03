@@ -51,12 +51,12 @@ export function ConsentBanner() {
           transition={{ duration: duration.base, ease: easeCalm }}
           // Por encima de la barra fija de móvil, y a la izquierda para
           // no pelearse con el botón flotante de WhatsApp.
-          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-[55] mx-auto max-w-[32rem] border border-line bg-paper p-5 shadow-[0_12px_40px_-12px_rgba(28,27,24,0.35)] md:p-6 lg:bottom-7 lg:left-7 lg:right-auto lg:mx-0"
+          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-[55] mx-auto max-w-[30rem] border border-line bg-paper px-5 py-4 shadow-[0_12px_40px_-12px_rgba(28,27,24,0.35)] md:px-6 md:py-5 lg:bottom-7 lg:left-7 lg:right-auto lg:mx-0"
         >
-          <p className="font-serif text-[1.125rem] leading-snug">{ui.consent.title}</p>
-          <p className="mt-3 text-small text-ink-soft">{ui.consent.body}</p>
+          <p className="font-serif text-[1.0625rem] leading-snug md:text-[1.125rem]">{ui.consent.title}</p>
+          <p className="mt-2 text-small text-ink-soft">{ui.consent.body}</p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5">
             <button
               type="button"
               onClick={() => saveConsent({ mapas: true })}
@@ -74,7 +74,7 @@ export function ConsentBanner() {
             </button>
           </div>
 
-          <p className="mt-4 font-sans text-micro text-muted">
+          <p className="mt-3 font-sans text-micro text-muted">
             <TextLink href={routes.cookies}>{ui.consent.more}</TextLink>
           </p>
         </motion.div>

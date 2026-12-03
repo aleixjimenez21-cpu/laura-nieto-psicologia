@@ -39,8 +39,27 @@ export const site = {
     region: "Tarragona",
     /** Ciudad o zona, para textos cortos y SEO local. */
     locationShort: "Alcover, Tarragona" as string | null,
-    /** TODO: horario de atención. */
-    schedule: null as string | null,
+    /**
+     * Horario de atención, para mostrar en pantalla. Dato confirmado
+     * por el centro. Una línea por tramo: en una web de servicios, el
+     * horario se consulta de un vistazo y una línea corrida obliga a
+     * releerla entera para encontrar el día de hoy.
+     */
+    schedule: [
+      pick("Lunes: 16:00 – 20:00", "Dilluns: 16.00 – 20.00"),
+      pick("Martes a viernes: 9:00 – 13:00 y 16:00 – 20:00", "De dimarts a divendres: 9.00 – 13.00 i 16.00 – 20.00"),
+      pick("Sábado: 9:00 – 13:00", "Dissabte: 9.00 – 13.00"),
+    ] as string[] | null,
+    /**
+     * El mismo horario en el formato de schema.org, para los datos
+     * estructurados: es lo que lee Google para la ficha del negocio.
+     */
+    openingHours: [
+      "Mo 16:00-20:00",
+      "Tu-Fr 09:00-13:00",
+      "Tu-Fr 16:00-20:00",
+      "Sa 09:00-13:00",
+    ] as string[] | null,
     /** Ficha del centro en Google Maps, facilitada por el cliente. */
     mapsUrl: "https://maps.app.goo.gl/qia5ta1q5UMnht6j9" as string | null,
   },

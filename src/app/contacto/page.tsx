@@ -127,9 +127,20 @@ export default function Page() {
               </div>
               <div className="py-4">
                 <p className="font-sans text-micro text-muted">{ui.pages.contact.schedule}</p>
-                <p className="mt-1.5 font-serif text-lead">
-                  <Pending value={site.contact.schedule} placeholder={placeholders.schedule} />
-                </p>
+                {site.contact.schedule ? (
+                  // Una línea por tramo: se localiza el día de un vistazo.
+                  <ul className="mt-1.5 space-y-1">
+                    {site.contact.schedule.map((linea) => (
+                      <li key={linea} className="font-serif text-lead leading-snug">
+                        {linea}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1.5 font-serif text-lead">
+                    <Pending value={null} placeholder={placeholders.schedule} />
+                  </p>
+                )}
               </div>
             </div>
 

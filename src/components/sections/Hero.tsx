@@ -102,10 +102,15 @@ export function Hero() {
       <Container grid className="relative z-10 pb-12 lg:pb-16">
         <motion.div
           {...appear(heroTimeline.text)}
-          className="relative col-span-full -mt-10 bg-paper pr-0 pt-9 after:absolute after:inset-y-0 after:left-full after:w-[50vw] after:bg-paper after:content-[''] md:col-span-7 md:-mt-16 md:pr-10 md:pt-12 lg:col-span-7 lg:col-start-6 lg:-mt-28 lg:pl-14 lg:pt-16"
+          // El solape solo a partir de tablet. En vertical el panel
+          // ocupa todo el ancho, así que montarlo sobre la fotografía no
+          // muerde ninguna esquina: deja un escalón blanco y una franja
+          // de foto suelta al lado. Ahí el plano termina limpio y el
+          // texto empieza debajo.
+          className="relative col-span-full bg-paper pt-10 md:col-span-7 md:col-start-6 md:-mt-20 md:pl-10 md:pt-12 md:after:absolute md:after:inset-y-0 md:after:left-full md:after:w-[50vw] md:after:bg-paper md:after:content-[''] lg:-mt-28 lg:pl-14 lg:pt-16"
         >
           {/* Filete corto como marca de entrada del panel. */}
-          <span aria-hidden="true" className="mb-7 block h-px w-14 bg-sage lg:mb-9" />
+          <span aria-hidden="true" className="mb-6 block h-px w-14 bg-sage md:mb-7 lg:mb-9" />
           <p className="max-w-[20ch] font-serif text-[clamp(1.5rem,0.9rem+1.9vw,2.6rem)] leading-[1.1] tracking-[-0.02em] font-[340]">
             {ui.heroLead}
           </p>

@@ -269,9 +269,11 @@ export const ui = {
       "Esta web no usa cookies ni te rastrea.",
       "Aquest web no fa servir galetes ni et rastreja.",
     ),
+    // Corto a propósito: en un móvil, cuatro líneas de aviso tapan
+    // media pantalla. El detalle completo está en la página de cookies.
     body: pick(
-      "Lo único que viene de fuera es el mapa de Google en la página de Contacto. ¿Quieres que se cargue solo cuando llegues? Si prefieres que no, podrás abrirlo tú con un clic.",
-      "L'únic que ve de fora és el mapa de Google a la pàgina de Contacte. Vols que es carregui sol quan hi arribis? Si prefereixes que no, el podràs obrir tu amb un clic.",
+      "Lo único que viene de fuera es el mapa de Contacto. ¿Lo cargamos solo cuando llegues?",
+      "L'únic que ve de fora és el mapa de Contacte. El carreguem sol quan hi arribis?",
     ),
     accept: pick("Cargar el mapa", "Carregar el mapa"),
     reject: pick("No, gracias", "No, gràcies"),
