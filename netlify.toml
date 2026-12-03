@@ -20,7 +20,7 @@
   # despliegue falla con "your publish directory does not contain
   # expected Next.js build output".
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
-  NEXT_PUBLIC_SITE_URL = "https://jnalcover.com"
+  NEXT_PUBLIC_SITE_URL = "https://www.jnalcover.com"
   NEXT_TELEMETRY_DISABLED = "1"
 
 # En las previsualizaciones el dominio canónico no es el de producción.

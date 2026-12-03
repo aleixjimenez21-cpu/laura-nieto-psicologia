@@ -29,7 +29,7 @@ export const site = {
    * los hreflang y los datos estructurados, así que si está mal, está
    * mal en todas partes a la vez.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jnalcover.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jnalcover.com",
   contact: {
     /** Dato confirmado por el centro. */
     phone: "614 43 10 72" as string | null,
