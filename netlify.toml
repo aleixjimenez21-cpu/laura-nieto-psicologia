@@ -13,6 +13,13 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Netlify detecta Next.js y mete su runtime automáticamente. Ese
+  # runtime espera encontrar la salida de UN build de Next en la
+  # carpeta publicada, y aquí lo que se publica son DOS builds ya
+  # montados (castellano en la raíz, catalán en /ca). Sin esto, el
+  # despliegue falla con "your publish directory does not contain
+  # expected Next.js build output".
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
   NEXT_PUBLIC_SITE_URL = "https://jnalcover.com"
   NEXT_TELEMETRY_DISABLED = "1"
 
