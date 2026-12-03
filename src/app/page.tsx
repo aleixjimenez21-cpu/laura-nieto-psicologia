@@ -99,8 +99,8 @@ export default function HomePage() {
         <Laura />
         <Steps />
         <Modalities />
-        <Resources />
         <Faq />
+        <Resources />
       </Chapter>
 
       <Chapter id="acto-cierre">

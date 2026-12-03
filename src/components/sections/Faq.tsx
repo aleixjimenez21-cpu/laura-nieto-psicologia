@@ -14,7 +14,7 @@ export function Faq() {
       <Container grid>
         <div className="col-span-full lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionLabel index="08">{ui.faqLabel}</SectionLabel>
+            <SectionLabel index="07">{ui.faqLabel}</SectionLabel>
             <LineReveal id="faq-title" lines={["Lo que suele", "preguntarse antes", "de empezar."]} className="font-serif text-heading" />
             <Reveal delay={0.2} className="mt-8">
               <p className="max-w-[30ch] text-small text-muted">¿Tienes otra duda? Puedes escribirnos sin compromiso.</p>
