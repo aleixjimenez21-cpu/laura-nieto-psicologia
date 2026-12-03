@@ -134,6 +134,7 @@ export function organizationNode() {
     // Solo datos confirmados: nada se inventa mientras siga pendiente.
     // En formato internacional: es lo que esperan Google y los
     // agregadores, aunque en pantalla se muestre agrupado.
+    ...(site.contact.mapsUrl && { hasMap: site.contact.mapsUrl }),
     ...(phone && { telephone: telHref ? telHref.replace("tel:", "") : phone }),
     ...(email && { email }),
     ...(address && {

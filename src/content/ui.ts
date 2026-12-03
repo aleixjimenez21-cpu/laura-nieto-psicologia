@@ -255,6 +255,17 @@ export const ui = {
   },
 
 
+  /* --- Mapa --------------------------------------------------- */
+  map: {
+    title: pick("Mapa de la consulta", "Mapa de la consulta"),
+    load: pick("Ver el mapa", "Veure el mapa"),
+    notice: pick(
+      "Al abrirlo se carga Google Maps, que puede registrar tu visita.",
+      "En obrir-lo es carrega Google Maps, que pot registrar la teva visita.",
+    ),
+    directions: pick("Cómo llegar", "Com arribar-hi"),
+  },
+
   /* --- Páginas ---------------------------------------------------- */
   pages: {
     services: {

@@ -40,8 +40,8 @@ export const site = {
     locationShort: "Alcover, Tarragona" as string | null,
     /** TODO: horario de atención. */
     schedule: null as string | null,
-    /** TODO: enlace a Google Maps de la consulta. */
-    mapsUrl: null as string | null,
+    /** Ficha del centro en Google Maps, facilitada por el cliente. */
+    mapsUrl: "https://maps.app.goo.gl/qia5ta1q5UMnht6j9" as string | null,
   },
   session: {
     /** Dato confirmado por el centro. */

@@ -6,6 +6,7 @@ import { ui } from "@/content/ui";
 import { Container } from "@/components/ui/Container";
 import { Pending } from "@/components/ui/Pending";
 import { Reveal } from "@/components/ui/Reveal";
+import { LocationMap } from "@/components/sections/LocationMap";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -113,10 +114,14 @@ export default function Page() {
                     </span>
                   )}
                 </address>
-                {/* TODO(DATOS REALES): mapa cuando exista dirección y enlace. */}
                 {site.contact.mapsUrl && (
-                  <a href={site.contact.mapsUrl} rel="noopener" className="link-rule mt-2 inline-block text-small">
-                    {ui.pages.contact.viewOnMap}
+                  <a
+                    href={site.contact.mapsUrl}
+                    target="_blank"
+                    rel="noopener"
+                    className="link-rule mt-2 inline-block text-small"
+                  >
+                    {ui.map.directions}
                   </a>
                 )}
               </div>
@@ -127,6 +132,10 @@ export default function Page() {
                 </p>
               </div>
             </div>
+
+            {/* Mapa de ubicación. Se carga solo al pulsar: ver el
+                comentario del componente. */}
+            <LocationMap />
 
             <p className="mt-8 text-micro text-muted">
               {ui.pages.contact.sessionNote(site.session.durationMinutes)}
