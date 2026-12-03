@@ -23,7 +23,7 @@ export function Resources() {
     <section aria-labelledby="resources-title" className="border-t border-line py-24 md:py-36">
       <Container grid>
         <div className="col-span-full md:col-span-6 lg:col-span-7">
-          <SectionLabel index="08">{ui.resourcesLabel}</SectionLabel>
+          <SectionLabel index="09">{ui.resourcesLabel}</SectionLabel>
           <LineReveal
             id="resources-title"
             lines={ui.resourcesTitle}

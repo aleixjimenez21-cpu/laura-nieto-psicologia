@@ -168,6 +168,23 @@ export const ui = {
   articles: pick("Artículos", "Articles"),
   readingTime: (minutes: number) => pick(minutes + " min de lectura", minutes + " min de lectura"),
 
+  /* --- Reseñas ---------------------------------------------------- */
+  reviewsLabel: pick("Reseñas", "Ressenyes"),
+  reviewsTitle: pick(
+    ["Lo que cuenta", "quien ya ha venido."],
+    ["El que explica", "qui ja hi ha vingut."],
+  ),
+  reviewsNote: pick(
+    "Publicadas con el permiso expreso de cada persona y firmadas solo con el nombre de pila.",
+    "Publicades amb el permís exprés de cada persona i signades només amb el nom de pila.",
+  ),
+  reviewsPrev: pick("Reseña anterior", "Ressenya anterior"),
+  reviewsNext: pick("Reseña siguiente", "Ressenya següent"),
+  reviewsPending: pick(
+    "Pendiente: falta la firma de cada reseña. Ver src/content/resenas.ts",
+    "Pendent: falta la signatura de cada ressenya. Vegeu src/content/resenas.ts",
+  ),
+
   /* --- FAQ ------------------------------------------------------- */
   faqLabel: pick("Preguntas frecuentes", "Preguntes freqüents"),
   allQuestions: pick("Ver todas las preguntas", "Veure totes les preguntes"),

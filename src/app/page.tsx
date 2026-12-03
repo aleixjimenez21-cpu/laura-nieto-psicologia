@@ -5,6 +5,7 @@ import { homeChapters } from "@/content/chapters";
 import { Areas } from "@/components/sections/Areas";
 import { Closing } from "@/components/sections/Closing";
 import { Faq } from "@/components/sections/Faq";
+import { Reviews } from "@/components/sections/Reviews";
 import { Hero } from "@/components/sections/Hero";
 import { Laura } from "@/components/sections/Laura";
 import { Manifesto } from "@/components/sections/Manifesto";
@@ -99,6 +100,7 @@ export default function HomePage() {
         <Laura />
         <Steps />
         <Modalities />
+        <Reviews />
         <Faq />
         <Resources />
       </Chapter>

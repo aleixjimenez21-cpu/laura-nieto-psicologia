@@ -36,7 +36,7 @@ export function Faq() {
       <Container grid>
         <div className="col-span-full lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionLabel index="07" tone="night">
+            <SectionLabel index="08" tone="night">
               {ui.faqLabel}
             </SectionLabel>
             <LineReveal
