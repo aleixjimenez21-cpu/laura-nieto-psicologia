@@ -171,6 +171,12 @@ export const ui = {
   /* --- FAQ ------------------------------------------------------- */
   faqLabel: pick("Preguntas frecuentes", "Preguntes freqüents"),
   allQuestions: pick("Ver todas las preguntas", "Veure totes les preguntes"),
+  /* El titular del acto de preguntas de la Home, partido en tres
+     líneas a propósito: así cae igual en los dos idiomas. */
+  faqHomeTitle: pick(
+    ["Lo que suele", "preguntarse antes", "de empezar."],
+    ["Allò que se sol", "preguntar abans", "de començar."],
+  ),
 
   /* --- Cierre y CTA ---------------------------------------------- */
   closingTitle: pick(

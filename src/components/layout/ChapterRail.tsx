@@ -52,6 +52,8 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  /** ¿Hay un fondo oscuro justo detrás del raíl ahora mismo? */
+  const [onDark, setOnDark] = useState(false);
   const reduced = useReducedMotion();
   /** ¿Hay margen de sobra para escribir el nombre del acto? */
   const roomForNames = useMediaQuery("(min-width: 1620px)");
@@ -78,6 +80,16 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
         if (top !== undefined && top <= middle) current = i;
       });
       setActiveIndex(current);
+
+      // Un acto claro puede contener un apartado oscuro (las preguntas).
+      // Sin esto el raíl se volvería invisible justo ahí, así que mira
+      // qué hay detrás de verdad y no solo el tono declarado del acto.
+      let dark = false;
+      document.querySelectorAll<HTMLElement>("[data-tone='night']").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top <= middle && r.bottom >= middle) dark = true;
+      });
+      setOnDark(dark);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -89,7 +101,7 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
   }, [chapters]);
 
   const active = chapters[activeIndex];
-  const night = active?.tone === "night";
+  const night = onDark || active?.tone === "night";
 
   return (
     <motion.nav

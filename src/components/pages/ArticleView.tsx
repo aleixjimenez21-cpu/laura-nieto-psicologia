@@ -1,10 +1,8 @@
 import Link from "next/link";
 import type { Article } from "@/content/articles";
 import { articleHref, articles, readingMinutes } from "@/content/articles";
-import { locale, localeTag } from "@/content/locale";
 import { ui } from "@/content/ui";
 import { routes } from "@/content/navigation";
-import { placeholders } from "@/content/site";
 import { Arrow } from "@/components/ui/Arrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
@@ -12,11 +10,6 @@ import { LineReveal } from "@/components/ui/LineReveal";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
-
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat(localeTag[locale], { day: "numeric", month: "long", year: "numeric" }).format(
-    new Date(iso),
-  );
 
 /** Entrada del blog: columna de lectura estrecha y datos al margen. */
 export function ArticleView({ article }: { article: Article }) {
@@ -36,15 +29,6 @@ export function ArticleView({ article }: { article: Article }) {
             />
             <p className="mt-7 flex flex-wrap items-center gap-x-3 font-sans text-micro text-muted">
               <span className="text-brand-deep">{article.category}</span>
-              <span aria-hidden="true" className="text-line">
-                ·
-              </span>
-              {article.date ? (
-                <time dateTime={article.date}>{formatDate(article.date)}</time>
-              ) : (
-                /* TODO(DATOS REALES): fecha en src/content/articles.ts */
-                <span data-pending="true">{placeholders.date}</span>
-              )}
               <span aria-hidden="true" className="text-line">
                 ·
               </span>

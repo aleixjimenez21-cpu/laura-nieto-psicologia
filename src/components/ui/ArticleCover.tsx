@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { Article } from "@/content/articles";
 import { articleHref, readingMinutes } from "@/content/articles";
-import { locale, localeTag } from "@/content/locale";
-import { placeholders } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 /**
@@ -30,13 +28,6 @@ const tratamientos = [
   { fondo: "bg-brand-mist text-brand-deep", etiqueta: "text-accent", filete: "bg-brand-deep/25" },
   { fondo: "bg-shell text-ink", etiqueta: "text-brand-deep", filete: "bg-brand-deep/25" },
 ];
-
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat(localeTag[locale], {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(iso));
 
 export function ArticleCover({
   article,
@@ -87,20 +78,10 @@ export function ArticleCover({
 
         {lead ? <p className="mt-4 max-w-[46ch] text-small text-muted">{article.lead}</p> : null}
 
-        <p
-          className={cn(
-            "flex items-center gap-2.5 font-sans text-micro text-muted",
-            lead ? "mt-3" : "mt-4",
-          )}
-        >
-          {article.date ? (
-            <time dateTime={article.date}>{formatDate(article.date)}</time>
-          ) : (
-            /* TODO(DATOS REALES): fecha en src/content/articles.ts */
-            <span data-pending="true">{placeholders.date}</span>
-          )}
-          <span aria-hidden="true" className="h-3 w-px bg-line" />
-          <span>{readingMinutes(article)} min</span>
+        {/* Sin fecha: los artículos son material de referencia, no
+            actualidad. Una fecha solo invita a mirar si está viejo. */}
+        <p className={cn("font-sans text-micro text-muted", lead ? "mt-3" : "mt-4")}>
+          {readingMinutes(article)} min
         </p>
       </article>
     </Link>

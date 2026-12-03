@@ -56,6 +56,7 @@ export default function Page() {
           <Reveal className="col-span-full lg:col-span-8 lg:col-start-2">
             <Accordion
               headingLevel={2}
+              numbered
               items={faq.map((f) => ({
                 id: f.id,
                 title: f.question,
