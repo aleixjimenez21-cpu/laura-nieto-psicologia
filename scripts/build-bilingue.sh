@@ -10,6 +10,14 @@
 # así que no hay plantillas duplicadas que mantener.
 #
 # Uso:  scripts/build-bilingue.sh [directorio-de-salida]
+#
+# Si el sitio NO se sirve en la raíz de un dominio sino dentro de una
+# subcarpeta —como en GitHub Pages, que lo publica en
+# /nombre-del-repositorio/— hay que decirlo, o todos los enlaces y
+# assets apuntarán a una raíz que allí no existe y la página saldrá sin
+# estilos:
+#
+#   SITE_BASE=/laura-nieto-psicologia scripts/build-bilingue.sh salida/
 # ---------------------------------------------------------------------
 set -euo pipefail
 
@@ -27,17 +35,20 @@ cp "$RAIZ/next.config.ts" "$RAIZ/package.json" "$RAIZ/tsconfig.json" \
 
 cd "$TRABAJO"
 
+# Prefijo común a los dos idiomas. Vacío = servido en la raíz.
+BASE="${SITE_BASE:-}"
+
 construir() {
-  local idioma="$1" destino="$2"
+  local idioma="$1" destino="$2" sufijo="${3:-}"
   echo "── Construyendo ($idioma) ────────────────────────────────"
   rm -rf .next out
-  NEXT_EXPORT=1 NEXT_PUBLIC_LOCALE="$idioma" npx next build
+  NEXT_EXPORT=1 NEXT_PUBLIC_LOCALE="$idioma" NEXT_BASE_PATH="${BASE}${sufijo}" npx next build
   rm -rf "$destino"
   mv out "$destino"
 }
 
 construir es out-es
-construir ca out-ca
+construir ca out-ca /ca
 
 # 2. Montaje: el catalán va dentro de la carpeta /ca del castellano.
 #    El build catalán ya apunta a /ca/... en sus enlaces y assets, así

@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   ...(basePath && { basePath }),
+  // Mismo valor, pero accesible desde el código (cliente incluido): lo
+  // necesitan las imágenes, que Next no prefija por su cuenta. Ver
+  // src/lib/asset.ts.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   ...(isExport && {
     output: "export" as const,
     trailingSlash: true,

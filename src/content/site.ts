@@ -7,6 +7,7 @@
  * en header, footer, FAQ, contacto, CTAs y datos estructurados.
  * ------------------------------------------------------------------
  */
+import { asset } from "@/lib/asset";
 import { pick } from "./locale";
 
 export const site = {
@@ -14,7 +15,7 @@ export const site = {
   brand: "JN Alcover",
   brandDescriptor: pick("Psicología", "Psicologia"),
   /** Logotipo. Para sustituirlo, deja el archivo en /public y cambia la ruta. */
-  logo: { src: "/images/logo-jn-alcover.png", width: 320, height: 265 },
+  logo: { src: asset("/images/logo-jn-alcover.png"), width: 320, height: 265 },
   professional: {
     name: "Laura Nieto Presa",
     role: pick("Psicóloga General Sanitaria", "Psicòloga General Sanitària"),

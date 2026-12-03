@@ -1,4 +1,5 @@
 import data from "./image-data.json";
+import { asset } from "@/lib/asset";
 
 /**
  * Fotografías reales del centro.
@@ -18,7 +19,7 @@ export type Photo = {
 
 const build = (file: string, alt: string): Photo => {
   const meta = (data as Record<string, { w: number; h: number; blur: string }>)[file];
-  return { src: "/images/" + file, alt, width: meta.w, height: meta.h, blurDataURL: meta.blur };
+  return { src: asset("/images/" + file), alt, width: meta.w, height: meta.h, blurDataURL: meta.blur };
 };
 
 export const photos = {
