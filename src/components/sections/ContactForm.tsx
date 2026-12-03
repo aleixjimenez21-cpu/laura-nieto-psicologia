@@ -37,7 +37,7 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
 
   /** Redacta el mensaje de WhatsApp con lo que se ha rellenado. */
-  function composeMessage(form: HTMLFormElement): string {
+  function composeMesbrand(form: HTMLFormElement): string {
     const get = (name: string) =>
       (new FormData(form).get(name) as string | null)?.trim() ?? "";
     const nombre = get("nombre");
@@ -71,7 +71,7 @@ export function ContactForm() {
           setSent(true); // sin número configurado, solo queda avisar
           return;
         }
-        window.open(waHref + "?text=" + encodeURIComponent(composeMessage(form)), "_blank");
+        window.open(waHref + "?text=" + encodeURIComponent(composeMesbrand(form)), "_blank");
         setSent(true);
       }}
       className="space-y-9"
@@ -131,7 +131,7 @@ export function ContactForm() {
                 name="preferencia"
                 value={opt}
                 defaultChecked={i === 0}
-                className="size-4 accent-[var(--color-sage-deep)]"
+                className="size-4 accent-[var(--color-brand-deep)]"
               />
               {opt}
             </label>
@@ -141,13 +141,13 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="mensaje" className={labelCls}>
-          {ui.form.message}
+          {ui.form.mesbrand}
         </label>
         <textarea
           id="mensaje"
           name="mensaje"
           rows={4}
-          placeholder={ui.form.messagePlaceholder}
+          placeholder={ui.form.mesbrandPlaceholder}
           className={cn(field, "resize-none")}
         />
       </div>
@@ -157,7 +157,7 @@ export function ContactForm() {
           type="checkbox"
           name="consentimiento"
           required
-          className="mt-1 size-4 shrink-0 accent-[var(--color-sage-deep)]"
+          className="mt-1 size-4 shrink-0 accent-[var(--color-brand-deep)]"
         />
         <span>{ui.form.consent}</span>
       </label>

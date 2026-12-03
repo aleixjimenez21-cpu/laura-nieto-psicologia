@@ -28,7 +28,7 @@ function Principle({ word, text }: { word: string; text: string }) {
       <motion.span
         aria-hidden="true"
         style={{ scaleX: rule }}
-        className="absolute inset-x-0 top-0 h-px origin-left bg-night-line"
+        className="absolute inset-x-0 top-0 h-px origin-left bg-wine-line"
       />
       <motion.div style={{ opacity }} className="grid gap-4 md:gap-5">
         <motion.h3
@@ -41,7 +41,7 @@ function Principle({ word, text }: { word: string; text: string }) {
         >
           {word}
         </motion.h3>
-        <p className="max-w-[44ch] text-body text-night-muted">{text}</p>
+        <p className="max-w-[44ch] text-body text-wine-muted">{text}</p>
       </motion.div>
     </li>
   );
@@ -54,7 +54,7 @@ export function Manifesto() {
     // (ver `x` en Principle). En móvil, con palabras largas —"Confidencialitat"—
     // ese desplazamiento asomaba por el borde y creaba scroll horizontal.
     <Act
-      tone="night"
+      tone="wine"
       cinematic
       ariaLabelledby="manifesto-title"
       className="overflow-hidden py-28 md:py-40"
@@ -62,7 +62,7 @@ export function Manifesto() {
       <Container grid>
         <div className="col-span-full lg:col-span-5">
           <div className="lg:sticky lg:top-36">
-            <SectionLabel index="04" tone="night">
+            <SectionLabel index="04" tone="wine">
               {ui.manifestoLabel}
             </SectionLabel>
             <LineReveal
@@ -70,7 +70,7 @@ export function Manifesto() {
               lines={ui.manifestoTitle}
               className="font-serif text-heading font-[330]"
             />
-            <Reveal as="p" delay={0.25} className="mt-7 max-w-[38ch] text-body text-night-muted">
+            <Reveal as="p" delay={0.25} className="mt-7 max-w-[38ch] text-body text-wine-muted">
               {ui.manifestoLead}
             </Reveal>
           </div>
@@ -80,7 +80,7 @@ export function Manifesto() {
           {principles.map((p) => (
             <Principle key={p.word} {...p} />
           ))}
-          <li aria-hidden="true" className="h-px bg-night-line" />
+          <li aria-hidden="true" className="h-px bg-wine-line" />
         </ul>
       </Container>
     </Act>

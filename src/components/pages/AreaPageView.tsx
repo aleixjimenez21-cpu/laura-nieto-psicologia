@@ -108,7 +108,7 @@ export function AreaPageView({ area }: { area: Area }) {
                       key={note}
                       className="flex items-start gap-3 border-b border-line py-3.5 text-small text-ink-soft"
                     >
-                      <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sage" />
+                      <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
                       {note}
                     </li>
                   ))}

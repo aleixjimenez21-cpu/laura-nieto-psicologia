@@ -76,7 +76,7 @@ export default function Page() {
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>
-                        <span className="block font-sans text-micro text-sage-deep">
+                        <span className="block font-sans text-micro text-brand-deep">
                           {article.category}
                         </span>
                         <span className="mt-2 block font-serif text-[clamp(1.375rem,1.05rem+1.1vw,2.125rem)] leading-[1.16] tracking-[-0.012em] transition-transform duration-700 ease-[var(--ease-calm)] group-hover:translate-x-1.5">

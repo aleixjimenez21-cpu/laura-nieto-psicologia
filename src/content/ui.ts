@@ -225,8 +225,8 @@ export const ui = {
     phone: pick("Teléfono", "Telèfon"),
     whatsapp: pick("WhatsApp", "WhatsApp"),
     email: pick("Email", "Correu"),
-    message: pick("Mensaje", "Missatge"),
-    messagePlaceholder: pick(
+    mesbrand: pick("Mensaje", "Missatge"),
+    mesbrandPlaceholder: pick(
       "No hace falta que entres en detalle. Con una idea general es suficiente.",
       "No cal que entris en detall. Amb una idea general n'hi ha prou.",
     ),

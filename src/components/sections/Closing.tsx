@@ -35,8 +35,8 @@ export function Closing() {
 
       <Container className="flex min-h-[86svh] flex-col items-center justify-center py-28 text-center md:py-36">
         <span aria-hidden="true" className="relative mb-14 grid size-16 place-items-center md:mb-20">
-          <span className="breathe absolute inset-0 rounded-full border border-sage-light/60" />
-          <span className="size-1.5 rounded-full bg-sage-light" />
+          <span className="breathe absolute inset-0 rounded-full border border-brand-light/60" />
+          <span className="size-1.5 rounded-full bg-brand-light" />
         </span>
 
         <LineReveal

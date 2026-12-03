@@ -7,7 +7,7 @@ type Props = {
   alt: string;
   /** Descripción de la foto que falta; se muestra en el placeholder. */
   pendingLabel: string;
-  tone?: "stone" | "sage" | "shell" | "dusk";
+  tone?: "stone" | "brand" | "shell" | "dusk";
   sizes?: string;
   priority?: boolean;
   className?: string;

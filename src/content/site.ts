@@ -20,7 +20,7 @@ export const site = {
     name: "Laura Nieto Presa",
     role: pick("Psicóloga General Sanitaria", "Psicòloga General Sanitària"),
     /** TODO: número de colegiada. */
-    collegiateNumber: null as string | null,
+    collegiateNumber: "33304" as string | null,
   },
   /** TODO: dominio definitivo (o variable NEXT_PUBLIC_SITE_URL). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lauranieto.example",

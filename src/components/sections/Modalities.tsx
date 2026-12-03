@@ -67,7 +67,7 @@ export function Modalities() {
   };
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="border-t border-line py-24 md:py-36">
+    <section aria-labelledby={`${uid}-title`} className="border-t border-line bg-shell py-24 md:py-36">
       <Container grid>
         <div className="col-span-full md:col-span-6 lg:col-span-6">
           <SectionLabel index="06">{ui.modalitiesLabel}</SectionLabel>

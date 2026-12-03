@@ -3,8 +3,12 @@ import { cn } from "@/lib/cn";
 
 type Props = {
   as?: ElementType;
-  /** "light" usa papel cálido; "night" entra en el acto oscuro. */
-  tone?: "light" | "night" | "shell";
+  /**
+   * "light" papel cálido · "shell" piedra, para separar dos bloques en
+   * luz · "night" el oscuro azul de la casa · "wine" el oscuro vinoso,
+   * reservado a un solo acto.
+   */
+  tone?: "light" | "night" | "shell" | "wine";
   /** Añade grano de película y viñeta (solo tiene sentido en oscuro). */
   cinematic?: boolean;
   className?: string;
@@ -30,6 +34,10 @@ export function Act({
   ariaLabelledby,
 }: Props) {
   const night = tone === "night";
+  const wine = tone === "wine";
+  // Los dos oscuros comparten comportamiento (grano, viñeta, enlaces en
+  // claro); solo cambian de paleta.
+  const dark = night || wine;
   return (
     <Tag
       id={id}
@@ -38,9 +46,10 @@ export function Act({
       className={cn(
         "relative isolate",
         night && "on-night bg-night text-night-paper",
+        wine && "on-night bg-wine text-wine-paper",
         tone === "light" && "bg-paper text-ink",
         tone === "shell" && "bg-shell text-ink",
-        cinematic && night && "grain",
+        cinematic && dark && "grain",
         className,
       )}
     >

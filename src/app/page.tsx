@@ -47,6 +47,13 @@ export const metadata: Metadata = {
  * El orden importa: cada corte a oscuro funciona como respiración
  * antes de volver a pedir atención.
  *
+ * El color también marca el ritmo, no solo el orden. Los dos actos
+ * oscuros NO son del mismo color: la pausa y el cierre van en el azul
+ * marino del logotipo, y el manifiesto —el único momento en que el
+ * centro habla de sí mismo— va en vino. Dentro del tramo en luz, cada
+ * bloque cambia de superficie (papel, piedra, azul muy claro) para que
+ * quince pantallas seguidas no se lean como una sola.
+ *
  * Cada acto va envuelto en <Chapter>, y el índice lateral
  * (ChapterRail) recibe la misma lista: `src/content/chapters.ts`. Para
  * añadir o reordenar un acto se toca esa lista y el envoltorio de aquí;

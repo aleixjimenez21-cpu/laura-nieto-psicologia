@@ -48,7 +48,7 @@ export function Resources() {
                   <span className="font-sans text-micro text-muted tabular">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-sans text-micro text-sage-deep">{article.category}</span>
+                  <span className="font-sans text-micro text-brand-deep">{article.category}</span>
                   <span className="col-span-3 col-start-1 font-serif text-[clamp(1.375rem,1.05rem+1.1vw,2.125rem)] leading-[1.18] tracking-[-0.01em] transition-transform duration-700 ease-[var(--ease-calm)] group-hover:translate-x-1.5 md:col-span-1 md:col-start-auto">
                     <span className="link-quiet">{article.listTitle ?? article.title}</span>
                   </span>

@@ -39,7 +39,7 @@ function Response({ option, compact }: { option: SelectorOption; compact?: boole
               className="group flex min-h-12 items-center justify-between gap-4 py-3 font-sans text-body text-ink-soft transition-colors hover:text-ink"
             >
               <span className="flex items-center gap-3">
-                <Arrow className="text-sage-deep transition-transform duration-500 ease-[var(--ease-calm)] group-hover:translate-x-1" />
+                <Arrow className="text-brand-deep transition-transform duration-500 ease-[var(--ease-calm)] group-hover:translate-x-1" />
                 {r.label}
               </span>
             </Link>
@@ -131,13 +131,13 @@ export function Selector() {
                       aria-hidden="true"
                       className={cn(
                         "relative hidden shrink-0 pb-1 font-sans text-micro tabular transition-colors duration-700 ease-[var(--ease-calm)] sm:block",
-                        isActive || hovered === option.id ? "text-sage-deep" : "text-muted",
+                        isActive || hovered === option.id ? "text-accent" : "text-muted",
                       )}
                     >
                       {String(i + 1).padStart(2, "0")}
                       <span
                         className={cn(
-                          "absolute inset-x-0 bottom-0 h-px origin-left bg-sage-deep transition-transform duration-700 ease-[var(--ease-calm)]",
+                          "absolute inset-x-0 bottom-0 h-px origin-left bg-accent transition-transform duration-700 ease-[var(--ease-calm)]",
                           isActive || hovered === option.id ? "scale-x-100" : "scale-x-0",
                         )}
                       />
@@ -156,7 +156,7 @@ export function Selector() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "hidden shrink-0 items-center gap-2 font-sans text-micro text-sage-deep transition-[opacity,transform] duration-500 ease-[var(--ease-calm)] lg:flex",
+                      "hidden shrink-0 items-center gap-2 font-sans text-micro text-brand-deep transition-[opacity,transform] duration-500 ease-[var(--ease-calm)] lg:flex",
                       isActive || hovered === option.id ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0",
                     )}
                   >

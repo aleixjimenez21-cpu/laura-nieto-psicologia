@@ -112,7 +112,7 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
           <motion.span
             className={cn(
               "absolute inset-x-0 top-0 block origin-top transition-colors duration-700 ease-[var(--ease-calm)]",
-              night ? "bg-night-paper/70" : "bg-sage-deep",
+              night ? "bg-night-paper/70" : "bg-brand-deep",
             )}
             style={{ height: "100%", scaleY: fill }}
           />
@@ -140,8 +140,8 @@ export function ChapterRail({ chapters }: { chapters: Chapter[] }) {
                       "block size-[3px] rounded-full transition-all duration-700 ease-[var(--ease-calm)]",
                       isActive
                         ? night
-                          ? "scale-[1.7] bg-night-paper"
-                          : "scale-[1.7] bg-ink"
+                          ? "scale-[1.7] bg-accent-light"
+                          : "scale-[1.7] bg-accent"
                         : night
                           ? "bg-night-paper/35 group-hover:bg-night-paper/70"
                           : "bg-ink/25 group-hover:bg-ink/60",

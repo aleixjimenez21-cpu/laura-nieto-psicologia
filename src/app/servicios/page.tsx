@@ -72,7 +72,7 @@ export default function Page() {
                   <span className="col-span-2 col-start-1 max-w-[56ch] text-body text-muted md:col-span-1 md:col-start-auto">
                     {area.intro}
                     {area.topics.length > 0 && (
-                      <span className="mt-3 block font-sans text-micro text-sage-deep">
+                      <span className="mt-3 block font-sans text-micro text-brand-deep">
                         {area.topics.length} {ui.pages.services.topicsCount}
                       </span>
                     )}

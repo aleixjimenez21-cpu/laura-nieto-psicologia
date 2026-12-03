@@ -101,7 +101,7 @@ function StickySteps() {
             <motion.span
               aria-hidden="true"
               style={{ scaleY: scrollYProgress }}
-              className="absolute bottom-3 left-[5px] top-3 w-px origin-top bg-sage-deep"
+              className="absolute bottom-3 left-[5px] top-3 w-px origin-top bg-brand-deep"
             />
             {steps.map((s, i) => {
               const isActive = i === active;
@@ -112,7 +112,7 @@ function StickySteps() {
                     aria-hidden="true"
                     className={cn(
                       "absolute left-0 top-[1.2rem] size-[11px] rounded-full border transition-colors duration-700",
-                      isActive || done ? "border-sage-deep bg-sage-deep" : "border-line bg-paper",
+                      isActive || done ? "border-brand-deep bg-brand-deep" : "border-line bg-paper",
                     )}
                   />
                   <button
@@ -162,7 +162,7 @@ function TimelineSteps() {
           <span aria-hidden="true" className="absolute bottom-2 left-[1.05rem] top-2 w-px bg-line" />
           {steps.map((s, i) => (
             <Reveal as="li" key={s.number} delay={i * 0.05} className="relative grid grid-cols-[2.25rem_1fr] gap-x-5 pb-12 last:pb-0">
-              <span className="relative z-10 bg-paper py-1 text-center font-serif text-[1.375rem] leading-none text-sage-deep tabular">
+              <span className="relative z-10 bg-paper py-1 text-center font-serif text-[1.375rem] leading-none text-brand-deep tabular">
                 {s.number}
               </span>
               <div>

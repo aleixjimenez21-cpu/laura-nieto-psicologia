@@ -18,7 +18,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
  */
 export function Laura() {
   return (
-    <section id="laura" aria-labelledby="laura-title" className="py-24 md:py-36">
+    <section id="laura" aria-labelledby="laura-title" className="bg-brand-mist/45 py-24 md:py-36">
       <Container grid className="gap-y-0">
         <div className="col-span-full lg:col-span-6 lg:col-start-7 lg:row-start-1">
           <SectionLabel index="05">{laura.label}</SectionLabel>

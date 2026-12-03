@@ -19,18 +19,37 @@
   --color-ink-soft: #3a3833;   /* texto secundario de alto contraste        */
   --color-ink: #1c1b18;        /* texto principal, nunca negro puro         */
 
-  /* --- Color: acto en oscuro --------------------------------------------- */
-  --color-night: #14130f;      /* fondo del acto oscuro, cálido             */
-  --color-night-soft: #1e1c17; /* superficies dentro del oscuro             */
-  --color-night-paper: #ede9e1;/* texto principal sobre oscuro              */
-  --color-night-muted: #a39d8f;/* texto de apoyo sobre oscuro (AA)          */
-  --color-night-line: #34312a; /* divisores sobre oscuro                    */
+  /* --- Color: actos en oscuro -------------------------------------------- */
+  /* Dos oscuros distintos, no uno. Es lo que separa un acto del
+     siguiente sin necesidad de rótulos: el azul es el fondo de la casa
+     y el vino aparece una sola vez, en el manifiesto, que es el momento
+     en que el centro habla de sí mismo.                                  */
+  --color-night: #0a1f33;      /* azul profundo: acto oscuro principal      */
+  --color-night-soft: #11293f; /* superficies dentro del oscuro             */
+  --color-night-paper: #e9ecf1;/* texto principal sobre oscuro              */
+  --color-night-muted: #9aaabd;/* texto de apoyo sobre oscuro (AA)          */
+  --color-night-line: #1e3a52;   /* divisores sobre oscuro                    */
 
-  /* --- Acento: salvia, único color del sistema --------------------------- */
-  --color-sage: #8e9a88;       /* decorativo: trazos, puntos                */
-  --color-sage-deep: #4e5c49;  /* texto y focus sobre luz (AA)              */
-  --color-sage-mist: #dfe3d9;  /* fondos muy puntuales                      */
-  --color-sage-light: #b9c4b2; /* acento sobre oscuro                       */
+  --color-wine: #26101a;       /* oscuro vinoso: un único acto              */
+  --color-wine-soft: #341621;  /* superficies dentro del vino               */
+  --color-wine-paper: #f1e7e8; /* texto principal sobre vino                */
+  --color-wine-muted: #bfa2a8; /* texto de apoyo sobre vino (AA)            */
+  --color-wine-line: #3f1f29;  /* divisores sobre vino                      */
+
+  /* --- Marca: los dos colores del logotipo -------------------------------- */
+  /* Azul marino #003060 y granate #6c0018, medidos del propio logo. El
+     azul estructura (filetes, numerales, focus) y el granate acentúa
+     (estados activos, el punto que respira): nunca al revés, o dejan de
+     significar algo.                                                       */
+  --color-brand: #43698f;       /* decorativo sobre luz: trazos, puntos      */
+  --color-brand-deep: #003060;  /* texto y focus sobre luz (AA 11:1)         */
+  --color-brand-mist: #dde5ee;  /* fondos muy puntuales                      */
+  --color-brand-light: #a8c0d8; /* acento sobre oscuro                       */
+
+  --color-accent: #6c0018;      /* granate del logo: texto sobre luz (AA)    */
+  --color-accent-soft: #8e2740; /* estados intermedios                       */
+  --color-accent-mist: #f3e4e6; /* fondos muy puntuales                      */
+  --color-accent-light: #d9a7b0;/* acento sobre oscuro                       */
 
   /* --- Tipografía -------------------------------------------------------- */
   --font-serif: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -103,15 +122,15 @@
   h1, h2, h3, h4 { font-weight: inherit; text-wrap: balance; }
   p { text-wrap: pretty; }
 
-  ::selection { background: var(--color-sage-mist); color: var(--color-ink); }
-  .on-night ::selection { background: var(--color-sage-deep); color: var(--color-night-paper); }
+  ::selection { background: var(--color-brand-mist); color: var(--color-ink); }
+  .on-night ::selection { background: var(--color-brand-deep); color: var(--color-night-paper); }
 
   :focus-visible {
-    outline: 2px solid var(--color-sage-deep);
+    outline: 2px solid var(--color-brand-deep);
     outline-offset: 4px;
     border-radius: 2px;
   }
-  .on-night :focus-visible { outline-color: var(--color-sage-light); }
+  .on-night :focus-visible { outline-color: var(--color-brand-light); }
 
   /* Newsreader es variable en peso y tamaño óptico. */
   .font-serif { font-optical-sizing: auto; }
@@ -208,7 +227,7 @@
       radial-gradient(120% 90% at 78% 12%, rgb(255 253 248 / 0.55), transparent 58%),
       linear-gradient(180deg, transparent 55%, rgb(28 27 24 / 0.06));
   }
-  .photo-placeholder[data-tone="sage"] { background-color: #cfd5c9; }
+  .photo-placeholder[data-tone="brand"] { background-color: #cfd5c9; }
   .photo-placeholder[data-tone="shell"] { background-color: #e4dfd5; }
   .photo-placeholder[data-tone="dusk"] { background-color: #c9c2b5; }
 
@@ -257,7 +276,7 @@
     top: 0.72em;
     width: 0.5rem;
     height: 1px;
-    background: var(--color-sage);
+    background: var(--color-brand);
   }
   /* Cita: lo que una persona podría estar pensando. */
   .prose-editorial blockquote {
@@ -267,7 +286,7 @@
     font-style: italic;
     color: var(--color-ink);
     padding-left: 1.5rem;
-    border-left: 1px solid var(--color-sage);
+    border-left: 1px solid var(--color-brand);
     margin-top: 1.6em;
   }
 }

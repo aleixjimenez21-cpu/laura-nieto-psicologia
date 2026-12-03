@@ -42,7 +42,7 @@ export function Areas() {
   };
 
   return (
-    <section id="areas" aria-labelledby={`${uid}-title`} className="border-t border-line bg-shell/60 py-24 md:py-36">
+    <section id="areas" aria-labelledby={`${uid}-title`} className="border-t border-line bg-shell py-24 md:py-36">
       <Container grid>
         <div className="col-span-full lg:col-span-9">
           <SectionLabel index="02">{ui.areasLabel}</SectionLabel>
@@ -90,7 +90,7 @@ export function Areas() {
                   <motion.span
                     layoutId={`${uid}-indicator`}
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-[-1px] h-px bg-ink lg:inset-x-auto lg:bottom-auto lg:left-0 lg:top-1/2 lg:h-6 lg:w-px lg:-translate-y-1/2 lg:bg-sage-deep"
+                    className="absolute inset-x-0 bottom-[-1px] h-px bg-ink lg:inset-x-auto lg:bottom-auto lg:left-0 lg:top-1/2 lg:h-6 lg:w-px lg:-translate-y-1/2 lg:bg-brand-deep"
                     transition={{ duration: duration.base, ease: easeCalm }}
                   />
                 )}
@@ -144,7 +144,7 @@ export function Areas() {
                 <ul className="mt-10 border-t border-line">
                   {area.notes?.map((note) => (
                     <li key={note} className="flex items-center gap-4 border-b border-line py-4 text-body text-ink-soft">
-                      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-sage" />
+                      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-brand" />
                       {note}
                     </li>
                   ))}

@@ -10,7 +10,7 @@ import { TextLink } from "@/components/ui/TextLink";
 
 export function Faq() {
   return (
-    <section id="preguntas" aria-labelledby="faq-title" className="border-t border-line bg-shell/60 py-24 md:py-36">
+    <section id="preguntas" aria-labelledby="faq-title" className="border-t border-line bg-shell py-24 md:py-36">
       <Container grid>
         <div className="col-span-full lg:col-span-4">
           <div className="lg:sticky lg:top-32">

@@ -61,7 +61,7 @@ export default function Page() {
                 <Reveal className="grid grid-cols-1 gap-x-10 gap-y-5 py-10 md:grid-cols-[6rem_1fr] md:py-14">
                   <p
                     aria-hidden="true"
-                    className="font-serif text-[clamp(2.5rem,1.5rem+2.4vw,4rem)] leading-none text-sage-deep tabular"
+                    className="font-serif text-[clamp(2.5rem,1.5rem+2.4vw,4rem)] leading-none text-brand-deep tabular"
                   >
                     {step.number}
                   </p>

@@ -35,7 +35,7 @@ export function LegalPageView({ doc, current }: { doc: LegalDoc; current: string
           </p>
 
           {legalIncomplete && (
-            <div className="mt-8 border-l-2 border-sage-deep bg-sage-mist/50 px-5 py-4">
+            <div className="mt-8 border-l-2 border-brand-deep bg-brand-mist/50 px-5 py-4">
               <p className="font-sans text-small text-ink-soft">{ui.legal.draftNotice}</p>
             </div>
           )}

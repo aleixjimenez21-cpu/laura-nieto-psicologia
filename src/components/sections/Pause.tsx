@@ -102,8 +102,8 @@ export function Pause() {
           transition={{ duration: duration.slow, ease: easeCalm, delay: 0.3 }}
           className="mt-14 flex items-center gap-5 md:mt-20"
         >
-          <span aria-hidden="true" className="h-px w-12 bg-sage-light/70" />
-          <p className="font-serif text-heading italic text-sage-light">{ui.pauseClose}</p>
+          <span aria-hidden="true" className="h-px w-12 bg-brand-light/70" />
+          <p className="font-serif text-heading italic text-brand-light">{ui.pauseClose}</p>
         </motion.div>
 
         {/* Texto de bienvenida del centro, en voz baja. */}

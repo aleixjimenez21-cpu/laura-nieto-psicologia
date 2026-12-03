@@ -29,9 +29,9 @@ export function Prose({ blocks, className }: { blocks: Block[]; className?: stri
             return (
               <aside
                 key={i}
-                className="my-8 border-y border-sage/50 bg-sage-mist/40 px-5 py-5 text-small text-ink-soft sm:px-6"
+                className="my-8 border-y border-brand/50 bg-brand-mist/40 px-5 py-5 text-small text-ink-soft sm:px-6"
               >
-                <p className="mb-1.5 font-sans text-micro text-sage-deep">{ui.important}</p>
+                <p className="mb-1.5 font-sans text-micro text-brand-deep">{ui.important}</p>
                 <p>{block.x}</p>
               </aside>
             );

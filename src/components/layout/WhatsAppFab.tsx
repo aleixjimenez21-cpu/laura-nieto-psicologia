@@ -18,17 +18,21 @@ import { duration, easeCalm } from "@/lib/motion";
  * el canal igual de bien.
  *
  * COLOR — cambiar `TONO` si se prefiere otra cosa:
- *   "whatsapp" (actual) · verde oscuro de WhatsApp (#128C7E). Se
- *      reconoce al instante y convive con la paleta cálida.
- *   "verde-vivo" · el verde brillante de la app (#25D366). Llama más la
- *      atención, pero canta bastante sobre el papel y el salvia.
- *   "tinta" · el gris-negro de la web. El más discreto y el que mejor
- *      encaja; a cambio, se reconoce menos de un vistazo.
+ *   "marca" (actual) · el azul marino del logotipo. Es el que mantiene
+ *      la web coherente: con la paleta de marca puesta, un verde de
+ *      otra empresa flotando encima se ve como un parche pegado.
+ *      El nombre escrito al lado ya identifica el canal.
+ *   "whatsapp" · verde oscuro de WhatsApp (#128C7E). Se reconoce antes,
+ *      a cambio de romper la paleta.
+ *   "verde-vivo" · el verde brillante de la app (#25D366). El que más
+ *      llama y el que más desentona.
+ *   "tinta" · el gris-negro de la web. El más discreto de todos.
  * ------------------------------------------------------------------
  */
-const TONO: "whatsapp" | "verde-vivo" | "tinta" = "whatsapp";
+const TONO: "marca" | "whatsapp" | "verde-vivo" | "tinta" = "marca";
 
 const tono = {
+  marca: "bg-brand-deep text-paper hover:bg-night",
   whatsapp: "bg-[#128C7E] text-white hover:bg-[#0e6f64]",
   "verde-vivo": "bg-[#25D366] text-[#07352c] hover:bg-[#1fb757]",
   tinta: "bg-ink text-paper hover:bg-night",

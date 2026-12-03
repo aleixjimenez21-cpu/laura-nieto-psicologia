@@ -35,7 +35,7 @@ export function ArticleView({ article }: { article: Article }) {
               ]}
             />
             <p className="mt-7 flex flex-wrap items-center gap-x-3 font-sans text-micro text-muted">
-              <span className="text-sage-deep">{article.category}</span>
+              <span className="text-brand-deep">{article.category}</span>
               <span aria-hidden="true" className="text-line">
                 ·
               </span>

@@ -8,7 +8,7 @@ import { duration, easeCalm, inView } from "@/lib/motion";
 type Props = {
   index?: string;
   children: ReactNode;
-  tone?: "light" | "night";
+  tone?: "light" | "night" | "wine";
   /** `air` reserva el espacio del capítulo; `flush` lo deja al componente. */
   spacing?: "air" | "flush";
   className?: string;
@@ -37,7 +37,8 @@ export function SectionLabel({
   spacing = "air",
   className,
 }: Props) {
-  const night = tone === "night";
+  const night = tone !== "light";
+  const wine = tone === "wine";
   return (
     <motion.p
       initial="hidden"
@@ -45,7 +46,7 @@ export function SectionLabel({
       viewport={inView}
       className={cn(
         "flex items-center gap-4 font-sans text-micro md:gap-5",
-        night ? "text-night-muted" : "text-muted",
+        night ? (wine ? "text-wine-muted" : "text-night-muted") : "text-muted",
         spacing === "air" && "mb-9 md:mb-12",
         className,
       )}
@@ -56,7 +57,7 @@ export function SectionLabel({
           transition={{ duration: duration.slow, ease: easeCalm }}
           className={cn(
             "tabular font-serif text-[0.95rem] leading-none",
-            night ? "text-night-paper/70" : "text-ink/70",
+            night ? (wine ? "text-wine-paper/75" : "text-night-paper/75") : "text-brand-deep",
           )}
         >
           {index}
@@ -68,7 +69,7 @@ export function SectionLabel({
         transition={{ duration: duration.slower, ease: easeCalm, delay: 0.1 }}
         className={cn(
           "h-px w-10 origin-left md:w-16",
-          night ? "bg-night-paper/35" : "bg-sage",
+          night ? (wine ? "bg-accent-light/60" : "bg-brand-light/50") : "bg-brand",
         )}
       />
       <motion.span

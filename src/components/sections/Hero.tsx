@@ -110,7 +110,7 @@ export function Hero() {
           className="relative col-span-full bg-paper pt-10 md:col-span-7 md:col-start-6 md:-mt-20 md:pl-10 md:pt-12 md:after:absolute md:after:inset-y-0 md:after:left-full md:after:w-[50vw] md:after:bg-paper md:after:content-[''] lg:-mt-28 lg:pl-14 lg:pt-16"
         >
           {/* Filete corto como marca de entrada del panel. */}
-          <span aria-hidden="true" className="mb-6 block h-px w-14 bg-sage md:mb-7 lg:mb-9" />
+          <span aria-hidden="true" className="mb-6 block h-px w-14 bg-brand md:mb-7 lg:mb-9" />
           <p className="max-w-[20ch] font-serif text-[clamp(1.5rem,0.9rem+1.9vw,2.6rem)] leading-[1.1] tracking-[-0.02em] font-[340]">
             {ui.heroLead}
           </p>
@@ -149,8 +149,8 @@ export function Hero() {
         >
           <p className="flex items-center gap-3">
             <span aria-hidden="true" className="relative grid size-3 place-items-center">
-              <span className="breathe absolute inset-0 rounded-full bg-sage/35" />
-              <span className="size-1.5 rounded-full bg-sage-deep" />
+              <span className="breathe absolute inset-0 rounded-full bg-accent/25" />
+              <span className="size-1.5 rounded-full bg-accent" />
             </span>
             {ui.heroModes}
           </p>
