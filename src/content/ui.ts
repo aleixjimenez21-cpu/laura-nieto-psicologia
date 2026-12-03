@@ -175,15 +175,13 @@ export const ui = {
     ["El que explica", "qui ja hi ha vingut."],
   ),
   reviewsNote: pick(
-    "Publicadas con el permiso expreso de cada persona y firmadas solo con el nombre de pila.",
-    "Publicades amb el permís exprés de cada persona i signades només amb el nom de pila.",
+    "Opiniones de personas que han pasado por el centro, publicadas con su permiso y sin firma para preservar su privacidad.",
+    "Opinions de persones que han passat pel centre, publicades amb el seu permís i sense signatura per preservar-ne la privacitat.",
   ),
+  reviewsStars: (n: number) =>
+    pick(n + " de 5 estrellas", n + " de 5 estrelles"),
   reviewsPrev: pick("Reseña anterior", "Ressenya anterior"),
   reviewsNext: pick("Reseña siguiente", "Ressenya següent"),
-  reviewsPending: pick(
-    "Pendiente: falta la firma de cada reseña. Ver src/content/resenas.ts",
-    "Pendent: falta la signatura de cada ressenya. Vegeu src/content/resenas.ts",
-  ),
 
   /* --- FAQ ------------------------------------------------------- */
   faqLabel: pick("Preguntas frecuentes", "Preguntes freqüents"),
