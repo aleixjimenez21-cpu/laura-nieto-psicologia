@@ -1,2 +1,2 @@
-:HL["/laura-nieto-psicologia/_next/static/chunks/0rif0lekhq-st.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"W8fs7RKOD5BHyUGa73Bzs"}
+:HL["/laura-nieto-psicologia/_next/static/chunks/3v32p9yaz-s2l.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"hSg4NJBaRoeJi2vERugQn"}

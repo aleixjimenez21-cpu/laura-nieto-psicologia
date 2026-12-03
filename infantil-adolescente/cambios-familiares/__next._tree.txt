@@ -1,5 +1,5 @@
-:HL["/laura-nieto-psicologia/_next/static/chunks/0rif0lekhq-st.css","style"]
+:HL["/laura-nieto-psicologia/_next/static/chunks/3v32p9yaz-s2l.css","style"]
 :HL["/laura-nieto-psicologia/_next/static/media/hanken_grotesk-s.p.3241148m1u9do.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/laura-nieto-psicologia/_next/static/media/newsreader-s.p.0dc79pquxokce.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/laura-nieto-psicologia/_next/static/media/newsreader_italic-s.p.11ae33ayisz--.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"infantil-adolescente","param":null,"prefetchHints":4160,"slots":{"children":{"name":"topic","param":{"type":"d","key":"cambios-familiares","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"W8fs7RKOD5BHyUGa73Bzs"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"infantil-adolescente","param":null,"prefetchHints":4160,"slots":{"children":{"name":"topic","param":{"type":"d","key":"cambios-familiares","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"hSg4NJBaRoeJi2vERugQn"}
