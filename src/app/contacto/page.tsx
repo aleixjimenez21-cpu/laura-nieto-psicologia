@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { routes } from "@/content/navigation";
-import { mailHref, placeholders, site, telHref, waHref } from "@/content/site";
+import {
+  instagramHandle,
+  instagramHref,
+  mailHref,
+  placeholders,
+  site,
+  telHref,
+  waHref,
+} from "@/content/site";
 import { ui } from "@/content/ui";
 import { Container } from "@/components/ui/Container";
 import { Pending } from "@/components/ui/Pending";
@@ -104,6 +112,14 @@ export default function Page() {
                 href={mailHref}
                 placeholder={placeholders.email}
               />
+              {instagramHref && instagramHandle && (
+                <Channel
+                  label="Instagram"
+                  value={instagramHandle}
+                  href={instagramHref}
+                  placeholder={instagramHandle}
+                />
+              )}
               <div className="border-b border-line py-4">
                 <p className="font-sans text-micro text-muted">{ui.pages.contact.inPersonOffice}</p>
                 <address className="mt-1.5 font-serif text-lead not-italic">

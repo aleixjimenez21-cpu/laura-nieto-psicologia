@@ -68,6 +68,8 @@ export const site = {
     ] as string[] | null,
     /** Ficha del centro en Google Maps, facilitada por el cliente. */
     mapsUrl: "https://maps.app.goo.gl/qia5ta1q5UMnht6j9" as string | null,
+    /** Usuario de Instagram, sin la arroba. null si no hay cuenta. */
+    instagram: "jnalcover" as string | null,
   },
   /**
    * Identificación legal, obligatoria en el aviso legal (art. 10 LSSI).
@@ -118,3 +120,7 @@ export const telHref = site.contact.whatsapp
     : null;
 export const waHref = site.contact.whatsapp ? "https://wa.me/" + site.contact.whatsapp : null;
 export const mailHref = site.contact.email ? "mailto:" + site.contact.email : null;
+export const instagramHref = site.contact.instagram
+  ? "https://www.instagram.com/" + site.contact.instagram
+  : null;
+export const instagramHandle = site.contact.instagram ? "@" + site.contact.instagram : null;

@@ -8,9 +8,10 @@ import {
   routes,
   secondaryNav,
 } from "@/content/navigation";
-import { placeholders, site } from "@/content/site";
+import { instagramHandle, instagramHref, placeholders, site } from "@/content/site";
 import { Arrow } from "@/components/ui/Arrow";
 import { Container } from "@/components/ui/Container";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { Pending } from "@/components/ui/Pending";
 import { ui } from "@/content/ui";
 import { Brand } from "./Brand";
@@ -83,6 +84,19 @@ export function Footer() {
                 {(v) => <a className="link-quiet" href={`https://wa.me/${v}`} rel="noopener">WhatsApp</a>}
               </Pending>
             </li>
+            {instagramHref && instagramHandle && (
+              <li className="py-1.5 text-ink-soft">
+                <a
+                  className="link-quiet inline-flex items-center gap-2.5"
+                  href={instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <InstagramIcon className="shrink-0 text-muted" />
+                  {instagramHandle}
+                </a>
+              </li>
+            )}
             <li className="break-words py-1.5 text-ink-soft">
               <Pending value={email} placeholder={placeholders.email}>
                 {(v) => <a className="link-quiet" href={`mailto:${v}`}>{v}</a>}

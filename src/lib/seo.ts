@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hrefFor, locale, locales, localeTag, pick } from "@/content/locale";
-import { site, telHref } from "@/content/site";
+import { instagramHref, site, telHref } from "@/content/site";
 
 /**
  * Utilidades de SEO.
@@ -149,6 +149,10 @@ export function organizationNode() {
     }),
     ...(locationShort && { areaServed: locationShort }),
     ...(openingHours && { openingHours }),
+    // sameAs le dice a Google que esos perfiles son de este centro y
+    // no de otro con nombre parecido. Ayuda a que la ficha del
+    // buscador y la cuenta se reconozcan como lo mismo.
+    ...(instagramHref && { sameAs: [instagramHref] }),
   };
 }
 
